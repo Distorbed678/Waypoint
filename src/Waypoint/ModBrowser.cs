@@ -506,6 +506,7 @@ sealed class ModBrowser(Shared shared)
                 shared.Logs.Write($"[nativemods] {cache.Diagnostic}", Severity.Warning);
             else if (cache is { Removed: true })
                 shared.Logs.Write("[nativemods] cleared .merged-cache (no enabled datPatches mods).", Severity.Info);
+            NativeModsLaunch.NotifyStateChanged();
         }
         NoteRestart(mod.RestartToApply);
     });
@@ -532,6 +533,7 @@ sealed class ModBrowser(Shared shared)
                     else if (cache is { Removed: true })
                         shared.Logs.Write("[nativemods] removed .merged-cache after uninstall.", Severity.Info);
                 });
+                NativeModsLaunch.NotifyStateChanged();
             }
             return Installed(result, mod.RestartToApply);
         }
@@ -773,6 +775,7 @@ sealed class ModBrowser(Shared shared)
                         await Task.Run(() => NativeModsClientStore.RetireClientHalf(root, staged.Id));
                         shared.Logs.Write($"[nativemods] {staged.Id} no longer has a client half; moved Client/Mods/{staged.Id} to Mods/.replaced.", Severity.Info);
                     });
+                    NativeModsLaunch.NotifyStateChanged();
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException
                                                or System.Text.Json.JsonException)
@@ -870,6 +873,7 @@ sealed class ModBrowser(Shared shared)
                 return await Finish(job, new BridgeResult(false, failure, serverResult.Snapshot, L.Text("Install LECE client payload")));
             }
 
+            NativeModsLaunch.NotifyStateChanged();
             return Installed(await Finish(job, serverResult), restartToApply: true);
         }
         finally

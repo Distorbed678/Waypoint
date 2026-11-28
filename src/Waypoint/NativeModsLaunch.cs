@@ -13,8 +13,10 @@ sealed record NativeModsLaunchPlan(bool Ok, IReadOnlyDictionary<string, string?>
 /// </summary>
 static class NativeModsLaunch
 {
-    /// <summary>Raised after LECE is installed, enabled/disabled, or uninstalled so both Settings and Mods tabs stay in sync.</summary>
+    /// <summary>Raised after LECE or its client mods change so both Settings and Mods tabs stay in sync.</summary>
     public static event Action? StateChanged;
+
+    internal static void NotifyStateChanged() => StateChanged?.Invoke();
 
     public static Task<NativeModsLaunchPlan> PrepareAsync(
         string root,
