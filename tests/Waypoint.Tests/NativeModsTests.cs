@@ -70,7 +70,7 @@ public class NativeModsTests : IDisposable
         var linuxOn = NativeModsExtender.BuildLaunchEnvironment("/opt/LocalExile", optedIn: true, ExtenderInstallMode.ProxyVersionDll, isLinux: true, "dxgi=n");
         Assert.Equal(@"Z:\opt\LocalExile\Client\nativemods-host", linuxOn["NATIVEMODS_HOST_DIR"]);
         Assert.Equal(@"Z:\opt\LocalExile\Client\nativemods-host\addresses", linuxOn["NATIVEMODS_ADDRESSES_DIR"]);
-        Assert.Equal(@"Z:\opt\LocalExile\Mods\Client", linuxOn["NATIVEMODS_MODS_DIR"]);
+        Assert.Equal(@"Z:\opt\LocalExile\Client\Mods", linuxOn["NATIVEMODS_MODS_DIR"]);
         Assert.Equal(@"Z:\opt\LocalExile\logs\nativemods-shim.log", linuxOn["NATIVEMODS_LOG_PATH"]);
         Assert.Equal("dxgi=n;version=n,b", linuxOn["WINEDLLOVERRIDES"]);
 
@@ -83,7 +83,7 @@ public class NativeModsTests : IDisposable
         Assert.Equal("http://127.0.0.1:1", merged["HTTP_PROXY"]);
         Assert.Equal("dxgi=n;version=n,b", merged["WINEDLLOVERRIDES"]);
 
-        Assert.Equal(@"Z:\opt\LocalExile\Mods\Client", NativeModsExtender.ToWinePath("/opt/other/../LocalExile/./Mods/Client"));
+        Assert.Equal(@"Z:\opt\LocalExile\Client\Mods", NativeModsExtender.ToWinePath("/opt/other/../LocalExile/./Client/Mods"));
         Assert.Equal(@"Z:\", NativeModsExtender.ToWinePath("/"));
     }
 

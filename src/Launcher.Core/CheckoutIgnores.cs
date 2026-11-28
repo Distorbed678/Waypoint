@@ -10,7 +10,7 @@ namespace Launcher.Core;
 /// </summary>
 public static class CheckoutIgnores
 {
-    public static IReadOnlyList<string> Patterns { get; } = ["/" + ClientVersions.KeptFolder + "/", "/.waypoint-*", "/Mods/Client/"];
+    public static IReadOnlyList<string> Patterns { get; } = ["/" + ClientVersions.KeptFolder + "/", "/.waypoint-*", "/Client/Mods/"];
 
     const string Heading = "# Waypoint: game clients it keeps beside Client, and the folders it works in";
 

@@ -17,7 +17,7 @@ public sealed record NativeClientSummary(
     int DatPatchCount = 0,
     IReadOnlyList<string>? SupportedBuilds = null);
 
-/// <summary>Result of rebuilding or cleaning <c>Mods/Client/.merged-cache/</c>.</summary>
+/// <summary>Result of rebuilding or cleaning <c>Client/Mods/.merged-cache/</c>.</summary>
 public sealed record MergedCacheOutcome(
     bool Rebuilt,
     bool Removed,
@@ -26,7 +26,7 @@ public sealed record MergedCacheOutcome(
     IReadOnlyList<string> IncludedMods,
     IReadOnlyList<string> MergedTables);
 
-/// <summary>Result of deploying the client half of a dual-side mod into <c>Mods/Client/&lt;id&gt;/</c>.</summary>
+/// <summary>Result of deploying the client half of a dual-side mod into <c>Client/Mods/&lt;id&gt;/</c>.</summary>
 public sealed record ClientModDeployResult(
     bool Succeeded,
     string Message,
@@ -35,7 +35,7 @@ public sealed record ClientModDeployResult(
 
 /// <summary>
 /// Coordinates dual-side mod inspection, validation, split server/client deployment, ledger tracking,
-/// and deterministic <c>Mods/Client/.merged-cache/</c> rebuilds for Waypoint.
+/// and deterministic <c>Client/Mods/.merged-cache/</c> rebuilds for Waypoint.
 /// </summary>
 public static class NativeModsClientStore
 {
@@ -150,9 +150,9 @@ public static class NativeModsClientStore
     }
 
     /// <summary>
-    /// Deploys the client payload of a validated dual-side mod into <c>Mods/Client/&lt;id&gt;/</c>, updates
-    /// <c>Mods/Client/.nativemods-ledger.json</c> and <c>.client-mod-state.json</c>, and deterministically rebuilds
-    /// <c>Mods/Client/.merged-cache/</c> for all currently enabled <c>datPatches</c> mods.
+    /// Deploys the client payload of a validated dual-side mod into <c>Client/Mods/&lt;id&gt;/</c>, updates
+    /// <c>Client/Mods/.nativemods-ledger.json</c> and <c>.client-mod-state.json</c>, and deterministically rebuilds
+    /// <c>Client/Mods/.merged-cache/</c> for all currently enabled <c>datPatches</c> mods.
     /// </summary>
     public static ClientModDeployResult DeployClientHalf(
         string packageDir,
@@ -162,6 +162,9 @@ public static class NativeModsClientStore
         bool allowConflicts = false,
         IDat64Source? dat64Source = null)
     {
+        if (ClientVersions.Layout(root) == ClientLayout.Link)
+            return new(false, L.Text("Cannot modify NativeMods in a linked Client folder."), null, null);
+
         CheckoutIgnores.Ensure(root);
         var installer = new WaypointModInstaller();
 
@@ -192,9 +195,11 @@ public static class NativeModsClientStore
         return new(true, L.Text("Deployed NativeMods client payload for {0}.", audit.ModName), audit, cache);
     }
 
-    /// <summary>Syncs enable state into <c>Mods/Client/.client-mod-state.json</c> and rebuilds <c>.merged-cache/</c> when a <c>datPatches</c> mod toggles.</summary>
+    /// <summary>Syncs enable state into <c>Client/Mods/.client-mod-state.json</c> and rebuilds <c>.merged-cache/</c> when a <c>datPatches</c> mod toggles.</summary>
     public static MergedCacheOutcome? OnModEnabledChanged(string root, string modId, bool enabled, IDat64Source? dat64Source = null)
     {
+        if (ClientVersions.Layout(root) == ClientLayout.Link) return null;
+
         var ledger = WaypointModInstaller.ReadLedger(root);
         var record = ledger.Mods.FirstOrDefault(m => m.Id.Equals(modId, StringComparison.OrdinalIgnoreCase));
         if (record is null) return null;
@@ -207,9 +212,11 @@ public static class NativeModsClientStore
         return RebuildMergedCacheForEnabledMods(root, dat64Source);
     }
 
-    /// <summary>Updates the ledger, removes client enable state, and rebuilds or cleans <c>Mods/Client/.merged-cache/</c> after uninstall.</summary>
+    /// <summary>Updates the ledger, removes client enable state, and rebuilds or cleans <c>Client/Mods/.merged-cache/</c> after uninstall.</summary>
     public static MergedCacheOutcome? OnModUninstalled(string root, string modId, IDat64Source? dat64Source = null)
     {
+        if (ClientVersions.Layout(root) == ClientLayout.Link) return null;
+
         RemoveClientModState(root, modId);
         var ledger = WaypointModInstaller.ReadLedger(root);
         var removed = ledger.Mods.FirstOrDefault(m => m.Id.Equals(modId, StringComparison.OrdinalIgnoreCase));
@@ -225,14 +232,15 @@ public static class NativeModsClientStore
         return RebuildMergedCacheForEnabledMods(root, dat64Source);
     }
 
-    /// <summary>Whether a mod has a client half installed: a <c>Mods/Client/&lt;id&gt;/</c> folder or a ledger record.</summary>
+    /// <summary>Whether a mod has a client half installed: a <c>Client/Mods/&lt;id&gt;/</c> folder or a ledger record.</summary>
     public static bool HasClientHalf(string root, string modId) =>
         modId is not ("" or "." or "..") && modId.IndexOfAny(['/', '\\', ':']) < 0
+        && ClientVersions.Layout(root) != ClientLayout.Link
         && (Directory.Exists(Path.Combine(WaypointModInstaller.GetClientModsRoot(root), modId))
             || WaypointModInstaller.ReadLedger(root).Mods.Any(m => m.Id.Equals(modId, StringComparison.OrdinalIgnoreCase)));
 
     /// <summary>After an install whose <c>mod.json</c> declares no <c>nativeClient</c>: moves an earlier version's
-    /// <c>Mods/Client/&lt;id&gt;/</c> into <c>Mods/.replaced/</c> (as ModBridge does on uninstall) and drops its ledger record,
+    /// <c>Client/Mods/&lt;id&gt;/</c> into <c>Mods/.replaced/</c> (as ModBridge does on uninstall) and drops its ledger record,
     /// client state and merged-cache rows, so its client half stops loading. Null when the mod had no client half.</summary>
     public static MergedCacheOutcome? RetireClientHalf(string root, string modId)
     {
@@ -249,7 +257,7 @@ public static class NativeModsClientStore
     }
 
     /// <summary>
-    /// Rebuilds <c>Mods/Client/.merged-cache/</c> + <c>content-row-map.json</c> deterministically from all currently
+    /// Rebuilds <c>Client/Mods/.merged-cache/</c> + <c>content-row-map.json</c> deterministically from all currently
     /// <b>enabled</b> installed mods that declare <c>nativeClient.datPatches</c>.
     /// </summary>
     public static MergedCacheOutcome RebuildMergedCacheForEnabledMods(string root, IDat64Source? explicitSource = null)
@@ -292,7 +300,7 @@ public static class NativeModsClientStore
             }
             else
             {
-                return Unbuilt(L.Text("No stock Client/Bundles2 or Client/Data tables found to build Mods/Client/.merged-cache/."));
+                return Unbuilt(L.Text("No stock Client/Bundles2 or Client/Data tables found to build Client/Mods/.merged-cache/."));
             }
         }
 
@@ -374,7 +382,7 @@ public static class NativeModsClientStore
             && File.Exists(path) && File.ReadAllText(path).Trim() == inputs;
     }
 
-    /// <summary>Whether <c>Mods/Client/.merged-cache/</c> is exactly what the enabled mods build: none when no enabled mod has
+    /// <summary>Whether <c>Client/Mods/.merged-cache/</c> is exactly what the enabled mods build: none when no enabled mod has
     /// datPatches, else one built from the same patches, client build and merger.</summary>
     public static bool IsMergedCacheCurrent(string root)
     {

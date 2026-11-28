@@ -75,6 +75,9 @@
   <data name="Text_01c618fd5db4" xml:space="preserve">
     <value>Выбранный модуль отсутствует.</value>
   </data>
+  <data name="Text_01c89edb955c" xml:space="preserve">
+    <value>Не найдены исходные таблицы Client/Bundles2 или Client/Data для сборки Client/Mods/.merged-cache/.</value>
+  </data>
   <data name="Text_01d43e181229" xml:space="preserve">
     <value>Они в сохранности там, где находятся: в {0}.</value>
   </data>
@@ -3638,9 +3641,6 @@
   </data>
   <data xml:space="preserve" name="Text_5cc72d6218d1">
     <value>Учётные записи, персонажи и прогресс этой установки. Сохранения и выбор модов восстанавливаются отдельно.</value>
-  </data>
-  <data name="Text_5cce07b9819d" xml:space="preserve">
-    <value>Не найдены исходные таблицы Client/Bundles2 или Client/Data для сборки Mods/Client/.merged-cache/.</value>
   </data>
   <data name="Text_5d1765a3435c" xml:space="preserve">
     <value>После --repo укажите одну папку.</value>

@@ -460,7 +460,7 @@ sealed class ModBrowser(Shared shared)
     }
 
     /// <summary>Turns an installed mod on or off: its line in the server's mod-state.txt, at once (no backup, no client).
-    /// For dual-side NativeMods mods, also syncs client mod state and rebuilds <c>Mods/Client/.merged-cache/</c>.</summary>
+    /// For dual-side NativeMods mods, also syncs client mod state and rebuilds <c>Client/Mods/.merged-cache/</c>.</summary>
     public Task<bool> SetEnabledAsync(ModEntry mod, bool enabled) => shared.RunExclusiveAsync(L.Text("Save mod choice"), async () =>
     {
         if (shared.Workspace.Latest is { EditConflicts.Length: > 0 } state) throw new InvalidOperationException(string.Join("\n", state.EditConflicts));
@@ -679,7 +679,7 @@ sealed class ModBrowser(Shared shared)
 
     /// <summary>Downloads and installs (or updates) one mod, its progress on its button; the result of the adapter's
     /// InstallMod, or null when it did not run (one already runs for this mod). Dual-side mods with <c>nativeClient</c>
-    /// are audited before install, split-deployed into <c>Mods/Binaries/</c> + <c>Mods/Client/</c>, and rebuild <c>.merged-cache/</c>.</summary>
+    /// are audited before install, split-deployed into <c>Mods/Binaries/</c> + <c>Client/Mods/</c>, and rebuild <c>.merged-cache/</c>.</summary>
     public async Task<BridgeResult?> InstallAsync(BrowseItem item, Func<InstallAuditReport, bool>? confirmAudit = null, CancellationToken stop = default)
     {
         RequireModernMods();
@@ -738,7 +738,7 @@ sealed class ModBrowser(Shared shared)
                     await RunExclusiveWaitingAsync(L.Text("Update NativeMods cache"), async () =>
                     {
                         await Task.Run(() => NativeModsClientStore.RetireClientHalf(root, staged.Id));
-                        shared.Logs.Write($"[nativemods] {staged.Id} no longer has a client half; moved Mods/Client/{staged.Id} to Mods/.replaced.", Severity.Info);
+                        shared.Logs.Write($"[nativemods] {staged.Id} no longer has a client half; moved Client/Mods/{staged.Id} to Mods/.replaced.", Severity.Info);
                     });
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException
@@ -781,7 +781,7 @@ sealed class ModBrowser(Shared shared)
             if (serverResult is not { Ok: true })
                 return await Finish(job, serverResult);
 
-            // Deploy client half into Mods/Client/<id>/ and rebuild Mods/Client/.merged-cache/ under the workspace lock.
+            // Deploy client half into Client/Mods/<id>/ and rebuild Client/Mods/.merged-cache/ under the workspace lock.
             ClientModDeployResult? clientDeploy = null;
             string? failure = null;
             try

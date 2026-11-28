@@ -92,7 +92,7 @@ static class NativeModsLaunch
                     rebuilt = new(false, false, null, e.Message, [], []);
                 }
                 if (rebuilt.Rebuilt)
-                    log?.Invoke($"[nativemods] rebuilt Mods/Client/.merged-cache ({rebuilt.MergedTables.Count} tables, digest {rebuilt.Digest}).");
+                    log?.Invoke($"[nativemods] rebuilt Client/Mods/.merged-cache ({rebuilt.MergedTables.Count} tables, digest {rebuilt.Digest}).");
                 // The client starts with stock tables (a mismatched cache was removed), so the mods' rows are missing: say so, launch anyway.
                 if (!NativeModsClientStore.IsMergedCacheCurrent(root))
                     warning = L.Text("The enabled mods' game data could not be built, so they may be missing or wrong in the game: {0}", rebuilt.Diagnostic ?? "?");

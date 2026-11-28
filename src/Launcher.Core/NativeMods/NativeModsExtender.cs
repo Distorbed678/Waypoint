@@ -282,7 +282,7 @@ public static class NativeModsExtender
     }
 
     /// <summary>
-    /// Enables or disables an already-installed extender without deleting <c>Client/nativemods-host/</c> or <c>Mods/Client/</c>.
+    /// Enables or disables an already-installed extender without deleting <c>Client/nativemods-host/</c> or <c>Client/Mods/</c>.
     /// Disabling parks <c>Client/version.dll</c> to <c>version.dll.disabled</c> and unpatches <c>.nmimp</c> so stock launches never load the shim.
     /// </summary>
     public static async Task<NativeModsOperationResult> SetEnabledAsync(

@@ -75,6 +75,9 @@
   <data name="Text_01c618fd5db4" xml:space="preserve">
     <value>A selected module is missing.</value>
   </data>
+  <data name="Text_01c89edb955c" xml:space="preserve">
+    <value>No stock Client/Bundles2 or Client/Data tables found to build Client/Mods/.merged-cache/.</value>
+  </data>
   <data name="Text_01d43e181229" xml:space="preserve">
     <value>They are safe where they are, in {0}.</value>
   </data>
@@ -3638,9 +3641,6 @@ Current saves are unchanged. This backup will no longer be available to restore.
   </data>
   <data xml:space="preserve" name="Text_5cc72d6218d1">
     <value>Accounts, characters and saved progress for this checkout. Save restore and mod choices are separate actions.</value>
-  </data>
-  <data name="Text_5cce07b9819d" xml:space="preserve">
-    <value>No stock Client/Bundles2 or Client/Data tables found to build Mods/Client/.merged-cache/.</value>
   </data>
   <data name="Text_5d1765a3435c" xml:space="preserve">
     <value>Supply one folder after --repo.</value>

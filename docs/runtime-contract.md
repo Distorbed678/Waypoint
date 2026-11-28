@@ -384,7 +384,7 @@ changing an icon performs no checkout operation and does not reload gameplay cod
 modified. Extender installation, enable/disable, verification and removal run under `Shared.RunExclusiveAsync`, refuse while
 the game client is running, and refuse linked `Client` folders.
 
-- On **source checkouts**, `CheckoutIgnores.Ensure` excludes `/Mods/Client/` in `.git/info/exclude` without touching tracked
+- On **source checkouts**, `CheckoutIgnores.Ensure` excludes `/Client/Mods/` in `.git/info/exclude` without touching tracked
   files. Both `ProxyVersionDll` and reversible `.nmimp` `ImportTable` modes are supported.
 - On **release installs**, `LocalExile.exe` enforces `Game.patched.exe` file length equality against `Game.exe`; Waypoint
   therefore restricts release installs to `ProxyVersionDll`.
@@ -392,11 +392,12 @@ the game client is running, and refuse linked `Client` folders.
   reversibly unpatched to exact original bytes) and strips `NATIVEMODS_*` and `version=n,b` from child launch environments.
 - Dual-side mods declaring `nativeClient` in `mod.json` are validated before install (`.ui` linter, closed `Stats`/`ItemClasses`
   rejection, SHA-256 verification, cross-mod conflict check, explicit `rawAccess` opt-in confirmation). Server files install
-  through `ModBridge.ps1 InstallMod` into `Mods/Binaries/<id>/`; client payloads deploy atomically into `Mods/Client/<id>/`
-  with `.nativemods-ledger.json` and `.client-mod-state.json`; `Mods/Client/.merged-cache/` + `content-row-map.json` rebuild
+  through `ModBridge.ps1 InstallMod` into `Mods/Binaries/<id>/`; client payloads deploy atomically into `Client/Mods/<id>/`
+  (keeping `Client/` self-contained and refusing linked `Client` folders) with `.nativemods-ledger.json` and
+  `.client-mod-state.json`; `Client/Mods/.merged-cache/` + `content-row-map.json` rebuild
   atomically from enabled `datPatches` mods on install, enable/disable and uninstall (requiring Steam `Bundles2/` or extracted
-  `Client/Data/*.datc64`). `Mods/Client/.merged-cache.inputs` records what the cache was built from (the enabled patches, the
+  `Client/Data/*.datc64`). `Client/Mods/.merged-cache.inputs` records what the cache was built from (the enabled patches, the
   client build, the merger); a cache that does not match is stale and a failed rebuild removes it. An opted-in launch whose
   enabled `datPatches` mods cannot be built (for example on a standalone `Content.ggpk`) still starts, with a warning. `ModBridge.ps1 UninstallMod` moves any
-  `Mods/Client/<id>/` directory into `Mods/.replaced/<stamp>/Client/<id>` alongside the server folder; Waypoint does the same
+  `Client/Mods/<id>/` directory into `Mods/.replaced/<stamp>/Client/<id>` alongside the server folder (skipping linked `Client` folders); Waypoint does the same
   after an update whose `mod.json` no longer declares `nativeClient`, and drops that mod's ledger record and cache rows.

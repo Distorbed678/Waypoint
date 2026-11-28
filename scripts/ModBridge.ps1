@@ -234,7 +234,8 @@ function Move-ModAside([string]$folder, [string]$target) {
     Assert-Physical $aside
     New-Item -ItemType Directory -Path (Split-Path $aside) -Force | Out-Null
     Move-Item -LiteralPath $folder -Destination $aside
-    Write-Host "The previous Mods/$target/$ModId is kept at $aside."
+    $sourceLabel = if ($target -eq 'Client') { "Client/Mods/$ModId" } else { "Mods/$target/$ModId" }
+    Write-Host "The previous $sourceLabel is kept at $aside."
 }
 function Install-StagedMod($snapshot) {
     # -ModIds, -ModStageds and -ModTargets (';'-separated, in the same order) install several with one backup; every one is
@@ -314,9 +315,11 @@ function Uninstall-Mod($snapshot) {
         Assert-ModId $id
         $binary = Join-Path (Get-ModFolder) $id
         $source = At "Mods/Source/$id"
-        $client = At "Mods/Client/$id"
+        $client = At "Client/Mods/$id"
+        $clientRoot = At 'Client'
+        $clientIsLink = (Test-Path -LiteralPath $clientRoot) -and (((Get-Item -LiteralPath $clientRoot -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0)
         $hasSource = (-not $script:isRelease) -and (Test-Path -LiteralPath $source)
-        $hasClient = Test-Path -LiteralPath $client
+        $hasClient = (-not $clientIsLink) -and (Test-Path -LiteralPath $client)
         Require ((Test-Path -LiteralPath $binary) -or $hasSource -or $hasClient) "No mod $id is installed."
         [pscustomobject]@{ Id = $id; Binary = $binary; Source = $source; Client = $client; HasSource = $hasSource; HasClient = $hasClient }
     })

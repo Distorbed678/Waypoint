@@ -12,9 +12,9 @@ static class NativeModsChecks
 {
     public static async Task RunAsync(string fixture, Action<bool, string> check)
     {
-        // 1. CheckoutIgnores includes /Mods/Client/
-        check(CheckoutIgnores.Patterns.Contains("/Mods/Client/"),
-            "CheckoutIgnores excludes /Mods/Client/ so dual-side client mods never dirty a git checkout");
+        // 1. CheckoutIgnores includes /Client/Mods/
+        check(CheckoutIgnores.Patterns.Contains("/Client/Mods/"),
+            "CheckoutIgnores excludes /Client/Mods/ so dual-side client mods never dirty a git checkout");
 
         // 2. GitHub release parser & local zip staging / zip-slip rejection
         const string releaseJson = """
@@ -98,7 +98,7 @@ static class NativeModsChecks
         var optInLinuxProxy = NativeModsExtender.BuildLaunchEnvironment("/games/LocalExile", optedIn: true, ExtenderInstallMode.ProxyVersionDll, isLinux: true, "d3d11=n");
         check(optInLinuxProxy["NATIVEMODS_HOST_DIR"] == @"Z:\games\LocalExile\Client\nativemods-host"
             && optInLinuxProxy["NATIVEMODS_ADDRESSES_DIR"] == @"Z:\games\LocalExile\Client\nativemods-host\addresses"
-            && optInLinuxProxy["NATIVEMODS_MODS_DIR"] == @"Z:\games\LocalExile\Mods\Client"
+            && optInLinuxProxy["NATIVEMODS_MODS_DIR"] == @"Z:\games\LocalExile\Client\Mods"
             && optInLinuxProxy["NATIVEMODS_LOG_PATH"] == @"Z:\games\LocalExile\logs\nativemods-shim.log"
             && optInLinuxProxy["WINEDLLOVERRIDES"] == "d3d11=n;version=n,b",
             "Opted-in Linux proxy launch sets Z:\\ Wine paths and appends version=n,b without clobbering existing WINEDLLOVERRIDES");
@@ -108,7 +108,7 @@ static class NativeModsChecks
             "WINEDLLOVERRIDES does not duplicate version=n,b when already present");
 
         var optInWin = NativeModsExtender.BuildLaunchEnvironment(nmRoot, optedIn: true, ExtenderInstallMode.ProxyVersionDll, isLinux: false);
-        check(!optInWin.ContainsKey("WINEDLLOVERRIDES") && optInWin["NATIVEMODS_MODS_DIR"] == Path.Combine(nmRoot, "Mods", "Client"),
+        check(!optInWin.ContainsKey("WINEDLLOVERRIDES") && optInWin["NATIVEMODS_MODS_DIR"] == Path.Combine(nmRoot, "Client", "Mods"),
             "Opted-in Windows launch sets native paths without WINEDLLOVERRIDES");
 
         // 4. Extender lifecycle: Proxy mode + ImportTable (.nmimp) mode + Release install guard + Stock Game.exe invariant
@@ -296,24 +296,24 @@ static class NativeModsChecks
             && choicesAfterDeploy.TryGetValue("garden", out bool stayedOff) && !stayedOff && !File.Exists(rowMapPath),
             "Deploying dual-side client half does not overwrite Mods/Binaries/<id>/ or clobber an existing disabled choice in mod-state.txt");
 
-        // Enable mod -> builds Mods/Client/.merged-cache/content-row-map.json
+        // Enable mod -> builds Client/Mods/.merged-cache/content-row-map.json
         ModCatalog.WriteChoice(Path.Combine(checkout, "Mods", "Binaries"), "garden", enabled: true);
         var deployed = NativeModsClientStore.DeployClientHalf(pkgDir, checkout, enableOverride: true);
-        check(deployed.Succeeded && Directory.Exists(Path.Combine(checkout, "Mods", "Client", "garden"))
+        check(deployed.Succeeded && Directory.Exists(Path.Combine(checkout, "Client", "Mods", "garden"))
             && deployed.MergedCache is { Rebuilt: true, Digest.Length: > 0 } && File.Exists(rowMapPath),
-            "Deploying dual-side client half writes Mods/Client/<id>/ and builds Mods/Client/.merged-cache/content-row-map.json");
+            "Deploying dual-side client half writes Client/Mods/<id>/ and builds Client/Mods/.merged-cache/content-row-map.json");
 
         // Disabling the mod in mod-state.txt clears .merged-cache
         ModCatalog.WriteChoice(Path.Combine(checkout, "Mods", "Binaries"), "garden", enabled: false);
         var disabledCache = NativeModsClientStore.OnModEnabledChanged(checkout, "garden", enabled: false);
         check(disabledCache is { Removed: true } && !File.Exists(rowMapPath),
-            "Disabling a datPatches mod clears Mods/Client/.merged-cache/");
+            "Disabling a datPatches mod clears Client/Mods/.merged-cache/");
 
         // Re-enabling rebuilds .merged-cache
         ModCatalog.WriteChoice(Path.Combine(checkout, "Mods", "Binaries"), "garden", enabled: true);
         var reenabledCache = NativeModsClientStore.OnModEnabledChanged(checkout, "garden", enabled: true);
         check(reenabledCache is { Rebuilt: true } && File.Exists(rowMapPath),
-            "Re-enabling a datPatches mod rebuilds Mods/Client/.merged-cache/");
+            "Re-enabling a datPatches mod rebuilds Client/Mods/.merged-cache/");
 
         // Launch rebuilds only a stale cache, so a cache that no longer matches the enabled mods must read as stale.
         check(NativeModsClientStore.IsMergedCacheCurrent(checkout), "A cache just built for the enabled mods is current");
@@ -359,12 +359,22 @@ static class NativeModsChecks
             "HasClientHalf sees an installed client half and nothing for an unknown or invalid id");
         NativeModsClientStore.RetireClientHalf(checkout, "garden");
         string replacedRoot = Path.Combine(checkout, "Mods", ".replaced");
-        check(!Directory.Exists(Path.Combine(checkout, "Mods", "Client", "garden"))
+        check(!Directory.Exists(Path.Combine(checkout, "Client", "Mods", "garden"))
             && WaypointModInstaller.ReadLedger(checkout).Mods.Count == 0
             && !NativeModsClientStore.ReadClientModStates(checkout).ContainsKey("garden")
             && Directory.Exists(replacedRoot)
             && Directory.EnumerateDirectories(replacedRoot).Any(d => Directory.Exists(Path.Combine(d, "Client", "garden"))),
-            "Retiring a client half moves Mods/Client/<id> to Mods/.replaced and drops its ledger record and client state");
+            "Retiring a client half moves Client/Mods/<id> to Mods/.replaced and drops its ledger record and client state");
+
+        // Linked Client/ folder guard: DeployClientHalf must refuse without touching the link target.
+        string linkedCheckout = Path.Combine(nmRoot, "linked-checkout");
+        string sharedClientTarget = Path.Combine(nmRoot, "shared-client");
+        Directory.CreateDirectory(linkedCheckout);
+        Directory.CreateDirectory(sharedClientTarget);
+        Directory.CreateSymbolicLink(Path.Combine(linkedCheckout, "Client"), sharedClientTarget);
+        var linkedDeploy = NativeModsClientStore.DeployClientHalf(pkgDir, linkedCheckout, enableOverride: true);
+        check(!linkedDeploy.Succeeded && !Directory.Exists(Path.Combine(sharedClientTarget, "Mods")),
+            "Deploying a client half into a linked Client folder is refused without mutating the link target");
 
         // A new MtxTypeGameSpecific row takes HASH32 from its MtxTypes row (true of every stock row in 3.29.3c and 3.29.3d),
         // both for a row appended in the same patch and for a stock row of an untouched MtxTypes.

@@ -75,6 +75,9 @@
   <data name="Text_01c618fd5db4" xml:space="preserve">
     <value>所选模块缺失。</value>
   </data>
+  <data name="Text_01c89edb955c" xml:space="preserve">
+    <value>未找到用于构建 Client/Mods/.merged-cache/ 的原始 Client/Bundles2 或 Client/Data 数据表。</value>
+  </data>
   <data name="Text_01d43e181229" xml:space="preserve">
     <value>它们安全地保留在原处：{0}。</value>
   </data>
@@ -3638,9 +3641,6 @@
   </data>
   <data name="Text_5cc72d6218d1" xml:space="preserve">
     <value>此源码副本的账号、角色和已保存的进度。存档恢复和模组选择是各自独立的操作。</value>
-  </data>
-  <data name="Text_5cce07b9819d" xml:space="preserve">
-    <value>未找到用于构建 Mods/Client/.merged-cache/ 的原始 Client/Bundles2 或 Client/Data 数据表。</value>
   </data>
   <data name="Text_5d1765a3435c" xml:space="preserve">
     <value>请在 --repo 后指定一个文件夹。</value>
