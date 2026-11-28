@@ -378,12 +378,21 @@ static class NativeModsChecks
         // Linked Client/ folder guard: DeployClientHalf must refuse without touching the link target.
         string linkedCheckout = Path.Combine(nmRoot, "linked-checkout");
         string sharedClientTarget = Path.Combine(nmRoot, "shared-client");
+        string linkedClient = Path.Combine(linkedCheckout, "Client");
         Directory.CreateDirectory(linkedCheckout);
         Directory.CreateDirectory(sharedClientTarget);
-        Directory.CreateSymbolicLink(Path.Combine(linkedCheckout, "Client"), sharedClientTarget);
-        var linkedDeploy = NativeModsClientStore.DeployClientHalf(pkgDir, linkedCheckout, enableOverride: true);
-        check(!linkedDeploy.Succeeded && !Directory.Exists(Path.Combine(sharedClientTarget, "Mods")),
-            "Deploying a client half into a linked Client folder is refused without mutating the link target");
+        SetupChecks.Link(linkedClient, sharedClientTarget);
+        try
+        {
+            var linkedDeploy = NativeModsClientStore.DeployClientHalf(pkgDir, linkedCheckout, enableOverride: true);
+            check(!linkedDeploy.Succeeded && !Directory.Exists(Path.Combine(sharedClientTarget, "Mods")),
+                "Deploying a client half into a linked Client folder is refused without mutating the link target");
+        }
+        finally
+        {
+            if (OperatingSystem.IsWindows()) Directory.Delete(linkedClient);
+            else File.Delete(linkedClient);
+        }
 
         // A new MtxTypeGameSpecific row takes HASH32 from its MtxTypes row (true of every stock row in 3.29.3c and 3.29.3d),
         // both for a row appended in the same patch and for a stock row of an untouched MtxTypes.
