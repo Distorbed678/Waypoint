@@ -427,6 +427,10 @@ sealed class ModBrowser(Shared shared)
         return null;
     }
 
+    /// <summary>Returns a blocking error message when a dual-side mod targets a linked Client folder; null when allowed.</summary>
+    internal static string? DualSideLinkedClientError(ClientLayout layout) =>
+        layout == ClientLayout.Link ? L.Text("Cannot modify LECE in a linked Client folder.") : null;
+
     /// <summary>Runs a LECE setup/activation callback while displaying progress on the target mod's row job.</summary>
     public async Task<bool> RunExtenderSetupAsync(string modId, Func<Action<string>, Task<bool>> setup)
     {
@@ -806,6 +810,12 @@ sealed class ModBrowser(Shared shared)
                 End(job);
                 throw new InvalidOperationException(RequiredExtenderError(audit.ModName, true, NativeModsExtender.IsInstalledOnDisk(root), NativeModsEnabled)!);
             }
+        }
+
+        if (DualSideLinkedClientError(ClientVersions.Layout(root)) is { } linkedError)
+        {
+            End(job);
+            throw new InvalidOperationException(linkedError);
         }
 
         bool needsConfirmation = audit.RawAccessRequested || audit.ReplacedStockPaths.Count > 0 || !NativeModsEnabled;

@@ -71,6 +71,10 @@ public class NativeModsTests : IDisposable
         Assert.NotNull(ModBrowser.RequiredExtenderError("Harvest Garden", requiresLece: true, leceInstalled: true, leceEnabled: false));
         Assert.Null(ModBrowser.RequiredExtenderError("Harvest Garden", requiresLece: true, leceInstalled: true, leceEnabled: true));
         Assert.Null(ModBrowser.RequiredExtenderError("Optional Mod", requiresLece: false, leceInstalled: false, leceEnabled: false));
+        Assert.NotNull(ModBrowser.DualSideLinkedClientError(ClientLayout.Link));
+        Assert.Null(ModBrowser.DualSideLinkedClientError(ClientLayout.Steam));
+        Assert.Null(ModBrowser.DualSideLinkedClientError(ClientLayout.Standalone));
+        Assert.Null(ModBrowser.DualSideLinkedClientError(ClientLayout.None));
     }
 
     [Fact]
