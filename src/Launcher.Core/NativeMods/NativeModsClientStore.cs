@@ -81,19 +81,30 @@ public static class NativeModsClientStore
     }
 
     /// <summary>Returns true if <paramref name="folder"/> contains a <c>mod.json</c> declaring a <c>nativeClient</c> block.</summary>
-    public static bool HasNativeClientManifest(string folder)
+    public static bool HasNativeClientManifest(string folder) => ReadNativeClientSummary(folder) is not null;
+
+    /// <summary>Returns true if <paramref name="folder"/> contains a <c>mod.json</c> with <c>nativeClient.required == true</c>.</summary>
+    public static bool RequiresNativeClient(string folder) => ReadNativeClientSummary(folder)?.Required == true;
+
+    /// <summary>Reads the compact <see cref="NativeClientSummary"/> from <paramref name="folder"/>/mod.json, or null when absent.</summary>
+    public static NativeClientSummary? ReadNativeClientSummary(string folder)
     {
         string path = Path.Combine(folder, "mod.json");
-        if (!File.Exists(path) || !ModCatalog.Physical(path)) return false;
+        if (!File.Exists(path) || !ModCatalog.Physical(path)) return null;
         try
         {
             using var doc = JsonDocument.Parse(File.ReadAllText(path), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
-            return doc.RootElement.ValueKind == JsonValueKind.Object
-                && doc.RootElement.EnumerateObject().Any(p => p.Name.Equals("nativeClient", StringComparison.OrdinalIgnoreCase) && p.Value.ValueKind == JsonValueKind.Object);
+            if (doc.RootElement.ValueKind != JsonValueKind.Object) return null;
+            foreach (var p in doc.RootElement.EnumerateObject())
+            {
+                if (p.Name.Equals("nativeClient", StringComparison.OrdinalIgnoreCase))
+                    return TryReadSummary(p.Value);
+            }
+            return null;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
         {
-            return false;
+            return null;
         }
     }
 
@@ -163,7 +174,7 @@ public static class NativeModsClientStore
         IDat64Source? dat64Source = null)
     {
         if (ClientVersions.Layout(root) == ClientLayout.Link)
-            return new(false, L.Text("Cannot modify NativeMods in a linked Client folder."), null, null);
+            return new(false, L.Text("Cannot modify LECE in a linked Client folder."), null, null);
 
         CheckoutIgnores.Ensure(root);
         var installer = new WaypointModInstaller();
@@ -192,7 +203,7 @@ public static class NativeModsClientStore
         if (audit.DatPatches is { Count: > 0 } || Directory.Exists(WaypointModInstaller.GetMergedCacheDirectory(root)))
             cache = RebuildMergedCacheForEnabledMods(root, dat64Source);
 
-        return new(true, L.Text("Deployed NativeMods client payload for {0}.", audit.ModName), audit, cache);
+        return new(true, L.Text("Deployed LECE client payload for {0}.", audit.ModName), audit, cache);
     }
 
     /// <summary>Syncs enable state into <c>Client/Mods/.client-mod-state.json</c> and rebuilds <c>.merged-cache/</c> when a <c>datPatches</c> mod toggles.</summary>

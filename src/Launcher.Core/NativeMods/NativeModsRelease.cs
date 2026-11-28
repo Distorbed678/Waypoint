@@ -7,7 +7,7 @@ using LocalExile.Client.Waypoint;
 
 namespace Launcher.Core.NativeMods;
 
-/// <summary>A published NativeMods script extender release from GitHub (<c>mrnamwen/LocalExile-NativeMods</c>).</summary>
+/// <summary>A published LECE (LocalExile Client Extender) release from GitHub (<c>LocalExile/LocalExile-ClientExtender</c>).</summary>
 public sealed record NativeModsReleaseInfo(
     string Version,
     string Tag,
@@ -36,7 +36,7 @@ public sealed record StagedExtenderBundle(
 /// </summary>
 public static partial class NativeModsReleases
 {
-    public const string Repository = "mrnamwen/LocalExile-NativeMods";
+    public const string Repository = "LocalExile/LocalExile-ClientExtender";
     public const string LatestUrl = $"https://api.github.com/repos/{Repository}/releases/latest";
     public const string ReleasesPage = $"https://github.com/{Repository}/releases";
 
@@ -136,7 +136,7 @@ public static partial class NativeModsReleases
                 response.EnsureSuccessStatusCode();
                 long total = response.Content.Headers.ContentLength ?? release.ZipBytes;
                 if (total > MaxZipBytes)
-                    throw new InvalidDataException(L.Text("The NativeMods download exceeds the 256 MB size limit."));
+                    throw new InvalidDataException(L.Text("The LECE download exceeds the 256 MB size limit."));
 
                 await using var input = await response.Content.ReadAsStreamAsync(stop);
                 await using var output = File.Create(zipPath);
@@ -146,7 +146,7 @@ public static partial class NativeModsReleases
                 while ((read = await input.ReadAsync(buffer, stop)) > 0)
                 {
                     if ((done += read) > MaxZipBytes)
-                        throw new InvalidDataException(L.Text("The NativeMods download exceeds the 256 MB size limit."));
+                        throw new InvalidDataException(L.Text("The LECE download exceeds the 256 MB size limit."));
                     await output.WriteAsync(buffer.AsMemory(0, read), stop);
                     progress?.Invoke(done, total);
                 }
@@ -175,7 +175,7 @@ public static partial class NativeModsReleases
             throw new InvalidDataException(L.Text("{0} is not a file Waypoint can read.", zipPath));
         long length = new FileInfo(zipPath).Length;
         if (length > MaxZipBytes)
-            throw new InvalidDataException(L.Text("The NativeMods archive exceeds the 256 MB size limit."));
+            throw new InvalidDataException(L.Text("The LECE archive exceeds the 256 MB size limit."));
 
         string work = NewWorkFolder();
         try
@@ -221,9 +221,9 @@ public static partial class NativeModsReleases
             .ToList();
 
         if (entries.Count == 0)
-            throw new InvalidDataException(L.Text("The NativeMods archive contains no files."));
+            throw new InvalidDataException(L.Text("The LECE archive contains no files."));
         if (entries.Count > MaxExtractedFiles)
-            throw new InvalidDataException(L.Text("The NativeMods archive contains more than {0} files.", MaxExtractedFiles));
+            throw new InvalidDataException(L.Text("The LECE archive contains more than {0} files.", MaxExtractedFiles));
 
         string? wrapper = null;
         if (entries.All(x => x.Name.Contains('/')))
@@ -239,10 +239,10 @@ public static partial class NativeModsReleases
             string rel = wrapper is not null ? raw[wrapper.Length..] : raw;
             string[] parts = rel.Split('/');
             if (parts.Any(p => p is "" or "." or "..") || rel.Contains(':'))
-                throw new InvalidDataException(L.Text("The NativeMods archive holds an unsafe path, {0}.", raw));
+                throw new InvalidDataException(L.Text("The LECE archive holds an unsafe path, {0}.", raw));
             totalBytes += entry.Length;
             if (totalBytes > MaxExtractedBytes)
-                throw new InvalidDataException(L.Text("The extracted NativeMods bundle exceeds the 512 MB size limit."));
+                throw new InvalidDataException(L.Text("The extracted LECE bundle exceeds the 512 MB size limit."));
         }
 
         Directory.CreateDirectory(destination);
@@ -259,7 +259,7 @@ public static partial class NativeModsReleases
     {
         string shimPath = Path.Combine(bundleDir, WaypointExtenderManager.NativeShimFileName);
         if (!File.Exists(shimPath))
-            throw new InvalidDataException(L.Text("The NativeMods bundle is missing {0}.", WaypointExtenderManager.NativeShimFileName));
+            throw new InvalidDataException(L.Text("The LECE bundle is missing {0}.", WaypointExtenderManager.NativeShimFileName));
 
         // Support both flat dist/win-x64/ layout (build-win64.sh) and split nativemods-host/ subdirectory layout.
         string hostDir = Directory.Exists(Path.Combine(bundleDir, WaypointExtenderManager.ManagedHostFolderName))
@@ -269,7 +269,7 @@ public static partial class NativeModsReleases
         foreach (string required in RequiredHostFiles)
         {
             if (!File.Exists(Path.Combine(hostDir, required)))
-                throw new InvalidDataException(L.Text("The NativeMods bundle is missing required runtime file {0}.", required));
+                throw new InvalidDataException(L.Text("The LECE bundle is missing required runtime file {0}.", required));
         }
 
         string proxyPath = Path.Combine(bundleDir, WaypointExtenderManager.ProxyDllFileName);
@@ -281,7 +281,7 @@ public static partial class NativeModsReleases
         bool hasAddrInHost = File.Exists(Path.Combine(addrInHost, "3.29.3d.json"));
         bool hasAddrInBundle = separateHostDir && File.Exists(Path.Combine(addrInBundle, "3.29.3d.json"));
         if (!hasAddrInHost && !hasAddrInBundle)
-            throw new InvalidDataException(L.Text("The NativeMods bundle is missing {0}.", $"{WaypointExtenderManager.AddressLibraryFolderName}/3.29.3d.json"));
+            throw new InvalidDataException(L.Text("The LECE bundle is missing {0}.", $"{WaypointExtenderManager.AddressLibraryFolderName}/3.29.3d.json"));
 
         string? resolvedAddresses = hasAddrInBundle && !hasAddrInHost ? addrInBundle : null;
 

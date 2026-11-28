@@ -26,5 +26,5 @@ The reading font Waypoint offers, under the [SIL Open Font License](src/Waypoint
 
 ## OozSharp
 
-- **What:** [OozSharp](https://github.com/Shiqan/OozSharp) 3.1.0, pure-managed Kraken/Mermaid decompressor used to read stock `.datc64` tables from `Client/Bundles2/` when building `Mods/Client/.merged-cache/` for NativeMods `datPatches`.
+- **What:** [OozSharp](https://github.com/Shiqan/OozSharp) 3.1.0, pure-managed Kraken/Mermaid decompressor used to read stock `.datc64` tables from `Client/Bundles2/` when building `Client/Mods/.merged-cache/` for LECE `datPatches`.
 - **License:** MIT License (Copyright (c) 2020-2026 Shiqan).

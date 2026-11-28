@@ -377,9 +377,9 @@ until Apply; Cancel restores the prior appearance. The embedded OpenDyslexic fon
 the module's default icon. These preferences are never forwarded to the runtime adapter or stored in LocalExile files;
 changing an icon performs no checkout operation and does not reload gameplay code or settings.
 
-## Opt-in NativeMods client extender & dual-side mods
+## Opt-in LECE (LocalExile Client Extender) & dual-side mods
 
-`NativeMods` preferences live in Waypoint's own `settings.json`, scoped by LocalExile folder, and default to **off**
+`NativeMods` preferences (for **LECE — LocalExile Client Extender**, `LocalExile/LocalExile-ClientExtender`) live in Waypoint's own `settings.json`, scoped by LocalExile folder, and default to **off**
 (`Enabled: false`, `Mode: ProxyVersionDll`). Stock `Client/Game.exe`, `Client/Content.ggpk` and `Client/Bundles2/` are never
 modified. Extender installation, enable/disable, verification and removal run under `Shared.RunExclusiveAsync`, refuse while
 the game client is running, and refuse linked `Client` folders.
@@ -388,8 +388,10 @@ the game client is running, and refuse linked `Client` folders.
   files. Both `ProxyVersionDll` and reversible `.nmimp` `ImportTable` modes are supported.
 - On **release installs**, `LocalExile.exe` enforces `Game.patched.exe` file length equality against `Game.exe`; Waypoint
   therefore restricts release installs to `ProxyVersionDll`.
-- Toggling NativeMods off deactivates on-disk entry points (`Client/version.dll` parked as `version.dll.disabled`; `.nmimp`
-  reversibly unpatched to exact original bytes) and strips `NATIVEMODS_*` and `version=n,b` from child launch environments.
+- Toggling LECE off deactivates on-disk entry points (`Client/version.dll` parked as `version.dll.disabled`; `.nmimp`
+  reversibly unpatched to exact original bytes) and strips `LECE_*`, `NATIVEMODS_*`, and `version=n,b` from child launch environments.
+- Installing or enabling a dual-side mod with `nativeClient.required: true` requires LECE to be installed and enabled; Waypoint
+  prompts the user to install and/or enable LECE first and blocks installation/enabling if declined or unavailable.
 - Dual-side mods declaring `nativeClient` in `mod.json` are validated before install (`.ui` linter, closed `Stats`/`ItemClasses`
   rejection, SHA-256 verification, cross-mod conflict check, explicit `rawAccess` opt-in confirmation). Server files install
   through `ModBridge.ps1 InstallMod` into `Mods/Binaries/<id>/`; client payloads deploy atomically into `Client/Mods/<id>/`

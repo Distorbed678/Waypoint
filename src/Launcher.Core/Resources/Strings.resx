@@ -102,9 +102,6 @@
   <data xml:space="preserve" name="Text_02262050828b">
     <value>Replacing only this installation's saves; source, client and keys are unchanged.</value>
   </data>
-  <data name="Text_022ac3a4efa5" xml:space="preserve">
-    <value>NativeMods is enabled in Proxy mode, but Client/version.dll is not active.</value>
-  </data>
   <data name="Text_024dc204d7ba" xml:space="preserve">
     <value>Area</value>
   </data>
@@ -116,6 +113,9 @@
   </data>
   <data name="Text_0269bc06d60e" xml:space="preserve">
     <value>Saved for this checkout in {0}; a running Gateway reloads the mod.</value>
+  </data>
+  <data name="Text_02927af6ed59" xml:space="preserve">
+    <value>{0} requires LECE (LocalExile Client Extender) before it can be installed or enabled. Download, install, and enable LECE now?</value>
   </data>
   <data name="Text_029f92044853" xml:space="preserve">
     <value>Darkshrine</value>
@@ -207,9 +207,6 @@
   <data name="Text_0543defbc095" xml:space="preserve">
     <value>this build from source</value>
   </data>
-  <data name="Text_0574c9597cf8" xml:space="preserve">
-    <value>The selected NativeMods bundle does not include version.dll required for Proxy mode.</value>
-  </data>
   <data xml:space="preserve" name="Text_057c2971fa56">
     <value>Could not read local branches. Check the selected Git checkout. </value>
   </data>
@@ -258,6 +255,9 @@
   <data name="Text_069d94390a6c" xml:space="preserve">
     <value>Check Frida</value>
   </data>
+  <data name="Text_06aa70c4cbc2" xml:space="preserve">
+    <value>LECE uninstalled cleanly.</value>
+  </data>
   <data name="Text_06afb73ab20b" xml:space="preserve">
     <value>1 of 2 · League and mode</value>
   </data>
@@ -297,9 +297,6 @@
   <data xml:space="preserve" name="Text_07c99f3f9c05">
     <value>Compile failed</value>
   </data>
-  <data name="Text_07cf85522374" xml:space="preserve">
-    <value>Client build {0} is not supported by NativeMods (supported: 3.29.3c, 3.29.3d).</value>
-  </data>
   <data name="Text_07dae607b4dc" xml:space="preserve">
     <value>Use the game client of your current LocalExile, so it takes no extra space.</value>
   </data>
@@ -314,6 +311,9 @@
   </data>
   <data name="Text_087cc665f4f5" xml:space="preserve">
     <value>Stay on a tested version (recommended)</value>
+  </data>
+  <data name="Text_08825e932fa2" xml:space="preserve">
+    <value>{0} enabled mod(s) include LECE client payloads, but LECE is currently off in Settings.</value>
   </data>
   <data name="Text_08834c1903a5" xml:space="preserve">
     <value>Area level can affect map generation. Leave blank to use the default level.</value>
@@ -423,6 +423,9 @@
   <data name="Text_0b74b0656b99" xml:space="preserve">
     <value>gen 0</value>
   </data>
+  <data name="Text_0b75bbfe1a6f" xml:space="preserve">
+    <value>{0} requires LECE (LocalExile Client Extender), which cannot be installed into a linked Client folder. Make a local copy of the game client first.</value>
+  </data>
   <data name="Text_0b776bf7ef90" xml:space="preserve">
     <value>Start the game (Control section), log in and enter an area, then send again.</value>
   </data>
@@ -431,9 +434,6 @@
   </data>
   <data name="Text_0baa876a211d" xml:space="preserve">
     <value>The item shows here as you make it.</value>
-  </data>
-  <data name="Text_0bc28157dc37" xml:space="preserve">
-    <value>NativeMods</value>
   </data>
   <data name="Text_0bcd66e677f4" xml:space="preserve">
     <value>Layers</value>
@@ -615,9 +615,6 @@
   <data name="Text_0f17c1790f9b" xml:space="preserve">
     <value>The game or services are still running. Waypoint will stay open. No force termination was attempted.</value>
   </data>
-  <data name="Text_0f238ae77600" xml:space="preserve">
-    <value>Off by default. Loads client-side NativeMods overlays and plugins for PoE 3.29.3c/3.29.3d without modifying stock Game.exe or game archives.</value>
-  </data>
   <data name="Text_0f2a0b21016e" xml:space="preserve">
     <value>{0} not installed</value>
   </data>
@@ -729,11 +726,17 @@
   <data name="Text_11f3f2de97a2" xml:space="preserve">
     <value>Room {0}: {1}</value>
   </data>
+  <data name="Text_120d07d941ed" xml:space="preserve">
+    <value>Requires LECE</value>
+  </data>
   <data name="Text_121e08966248" xml:space="preserve">
     <value>No usable client was found. Searched {0}.</value>
   </data>
   <data xml:space="preserve" name="Text_122b49fe8f4e">
     <value>Appearance saved.</value>
+  </data>
+  <data name="Text_123717a7deae" xml:space="preserve">
+    <value>LECE is enabled in Proxy mode, but Client/version.dll is not active.</value>
   </data>
   <data name="Text_126b8d3e1100" xml:space="preserve">
     <value>Reload accounts</value>
@@ -996,6 +999,9 @@
   <data name="Text_1a3f4323beee" xml:space="preserve">
     <value>not a result: {0}</value>
   </data>
+  <data name="Text_1a3fd73c8cee" xml:space="preserve">
+    <value>Install LECE first before enabling it.</value>
+  </data>
   <data name="Text_1a4cd9d82bc5" xml:space="preserve">
     <value>Choose the folder of your LocalExile server checkout: the one with GameServer.slnx and scripts\dev\live.ps1. Waypoint remembers it.</value>
   </data>
@@ -1116,9 +1122,6 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_1cb3a13595dc" xml:space="preserve">
     <value>game settings are separate ({0})</value>
-  </data>
-  <data name="Text_1cbce48d29aa" xml:space="preserve">
-    <value>NativeMods is currently off in Settings. You can still install the mod now and enable NativeMods in Settings later.</value>
   </data>
   <data name="Text_1cbd771e134f" xml:space="preserve">
     <value>This folder is Latest: LocalExile's newest changes, from its source. Switch to the release to keep Simple mode, or use Advanced mode to play this copy and pick branches and pull requests.</value>
@@ -1299,6 +1302,9 @@ Close the game and anything else using that folder, then try again.</value>
   </data>
   <data name="Text_21ddea0a8a93" xml:space="preserve">
     <value>Approve RawAccess for {0}?</value>
+  </data>
+  <data name="Text_21e08961f3e4" xml:space="preserve">
+    <value>LECE is enabled in Import patch mode, but Game.patched.exe is not patched with .nmimp.</value>
   </data>
   <data name="Text_21ea97893c68" xml:space="preserve">
     <value>This checkout's Gateway has no item crafter yet: update LocalExile, then play or start the servers once to build it.</value>
@@ -1634,9 +1640,6 @@ Change location above to choose somewhere else.</value>
   <data name="Text_291d2a97565f" xml:space="preserve">
     <value>Rare</value>
   </data>
-  <data name="Text_29246aacda23" xml:space="preserve">
-    <value>NativeMods enabled ({0}).</value>
-  </data>
   <data name="Text_292979c1afe7" xml:space="preserve">
     <value>Waypoint makes a copy of this client for the folder in use: {0:0.#} GB.</value>
   </data>
@@ -1684,6 +1687,9 @@ Change location above to choose somewhere else.</value>
   </data>
   <data name="Text_298d88416167" xml:space="preserve">
     <value>Waypoint's data folder {0} can't be used ({1}), so the default {2} is used for now.</value>
+  </data>
+  <data name="Text_298e269c1871" xml:space="preserve">
+    <value>Validating LECE bundle…</value>
   </data>
   <data name="Text_29945b65f986" xml:space="preserve">
     <value>game data extracted (step 7)</value>
@@ -1825,9 +1831,6 @@ Change location above to choose somewhere else.</value>
   </data>
   <data name="Text_2d895f09eb26" xml:space="preserve">
     <value>No release: installs the source</value>
-  </data>
-  <data name="Text_2daf6f600120" xml:space="preserve">
-    <value>Uninstall NativeMods</value>
   </data>
   <data xml:space="preserve" name="Text_2dafe4f58ab0">
     <value> · tracked files modified</value>
@@ -1987,9 +1990,6 @@ Change location above to choose somewhere else.</value>
   </data>
   <data name="Text_314b16a3d271" xml:space="preserve">
     <value>Client messages</value>
-  </data>
-  <data name="Text_315af7add787" xml:space="preserve">
-    <value>NativeMods disabled. The game will launch without the extender.</value>
   </data>
   <data xml:space="preserve" name="Text_316e8e8cbc2d">
     <value>Choose a backup to inspect its source and mod history.</value>
@@ -2325,6 +2325,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_3a4afd0467f5" xml:space="preserve">
     <value>Enter a game value of type: {0}</value>
   </data>
+  <data name="Text_3a508538e22c" xml:space="preserve">
+    <value>Could not restore Game.patched.exe while disabling LECE: {0}</value>
+  </data>
   <data name="Text_3a557a84f373" xml:space="preserve">
     <value>Boomerang</value>
   </data>
@@ -2385,17 +2388,11 @@ This checkout has modified tracked files.</value>
   <data name="Text_3b7ffa42c6e0" xml:space="preserve">
     <value>Also applies to Exit Waypoint from the tray menu.</value>
   </data>
-  <data name="Text_3b81418e4f26" xml:space="preserve">
-    <value>Install the NativeMods extender first before enabling it.</value>
-  </data>
   <data name="Text_3b891891e321" xml:space="preserve">
     <value>Make any item: a base, its rarity, modifiers with their values, sockets and influences. Save it to come back to it, and give it to the character in game.</value>
   </data>
   <data name="Text_3baed9f4ed86" xml:space="preserve">
     <value>Charge disruptors</value>
-  </data>
-  <data name="Text_3bb0e864a933" xml:space="preserve">
-    <value>Cannot modify NativeMods in a linked Client folder.</value>
   </data>
   <data name="Text_3bc85df158e7" xml:space="preserve">
     <value> + {0} more</value>
@@ -2566,6 +2563,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_404314b1f4bd" xml:space="preserve">
     <value>hours</value>
   </data>
+  <data name="Text_406a373b9a40" xml:space="preserve">
+    <value>Cannot run LECE with a linked Client folder. Make a copy of the game client or turn LECE off in Settings.</value>
+  </data>
   <data name="Text_40bb50da160c" xml:space="preserve">
     <value>Move down</value>
   </data>
@@ -2605,6 +2605,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_41a905338c51" xml:space="preserve">
     <value>In the Wine prefix: {0}. Another Wine prefix has settings of its own.</value>
   </data>
+  <data name="Text_41bdda36bc99" xml:space="preserve">
+    <value>The LECE bundle is missing required runtime file {0}.</value>
+  </data>
   <data name="Text_41e68f2cdb38" xml:space="preserve">
     <value>Lightning</value>
   </data>
@@ -2619,6 +2622,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_4228aeb07c41" xml:space="preserve">
     <value>Rules</value>
+  </data>
+  <data name="Text_422c5643486d" xml:space="preserve">
+    <value>Update LECE</value>
   </data>
   <data name="Text_42429a36b8ac" xml:space="preserve">
     <value>Item class</value>
@@ -2715,9 +2721,6 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_4556e8f76b8d" xml:space="preserve">
     <value>The download failed (git exit {0}). Check your connection and try again.</value>
-  </data>
-  <data name="Text_455bc2044506" xml:space="preserve">
-    <value>Enable NativeMods client extender (opt-in)</value>
   </data>
   <data name="Text_457f300c3c08" xml:space="preserve">
     <value>Adds configurable bonus rolls for specific currencies on monster kills.</value>
@@ -3013,6 +3016,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_4c95462ff653" xml:space="preserve">
     <value>Configure shared gameplay systems; choose which leagues use them in Leagues.</value>
   </data>
+  <data name="Text_4c96a7d3564f" xml:space="preserve">
+    <value>Cannot install LECE into a linked Client folder. Make a copy of the game client first.</value>
+  </data>
   <data name="Text_4c9e6a2c6d56" xml:space="preserve">
     <value>Find an icon</value>
   </data>
@@ -3030,6 +3036,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data xml:space="preserve" name="Text_4cda809eee92">
     <value>Building selected revision</value>
+  </data>
+  <data name="Text_4ce7bb3facc0" xml:space="preserve">
+    <value>The LECE archive exceeds the 256 MB size limit.</value>
   </data>
   <data name="Text_4cefcb025be3" xml:space="preserve">
     <value>LocalExile was updated. Press Play to start it.</value>
@@ -3151,8 +3160,8 @@ This checkout has modified tracked files.</value>
   <data xml:space="preserve" name="Text_4f4bcbb48773">
     <value>CURRENT SOURCE</value>
   </data>
-  <data name="Text_4f9e568c5d0e" xml:space="preserve">
-    <value>Requires the NativeMods client extender. Enable it in Settings.</value>
+  <data name="Text_4fb4024b466d" xml:space="preserve">
+    <value>Client build {0} is not supported by LECE (supported: 3.29.3c, 3.29.3d).</value>
   </data>
   <data name="Text_4feda881a8e2" xml:space="preserve">
     <value>the bridge stopped: {0}</value>
@@ -3177,6 +3186,9 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_506dc5a78bd1" xml:space="preserve">
     <value>Everything is in {0}, but these could not be removed from {1}; you can delete them:</value>
+  </data>
+  <data name="Text_506ed92a67c0" xml:space="preserve">
+    <value>Uninstall LECE</value>
   </data>
   <data xml:space="preserve" name="Text_507d2cdd1d1b">
     <value>Fetching pull request</value>
@@ -3322,9 +3334,6 @@ This checkout has modified tracked files.</value>
   <data xml:space="preserve" name="Text_54377045445b">
     <value>Building preparation tools</value>
   </data>
-  <data name="Text_543cdb0127f4" xml:space="preserve">
-    <value>Install NativeMods</value>
-  </data>
   <data name="Text_544b891ecca8" xml:space="preserve">
     <value>That folder can't be used</value>
   </data>
@@ -3394,6 +3403,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_55cd62661ffd" xml:space="preserve">
     <value>Waypoint Tools did not answer. Is the game running, with a character in an area?</value>
   </data>
+  <data name="Text_55d4ce48215d" xml:space="preserve">
+    <value>LECE preflight check failed.</value>
+  </data>
   <data name="Text_55ee85f42f97" xml:space="preserve">
     <value>Game client…</value>
   </data>
@@ -3451,6 +3463,9 @@ This checkout has modified tracked files.</value>
   <data name="Text_574197840671" xml:space="preserve">
     <value>Could not unpatch Game.patched.exe before activating Proxy mode: {0}</value>
   </data>
+  <data name="Text_57554df35355" xml:space="preserve">
+    <value>Install &amp; enable LECE</value>
+  </data>
   <data name="Text_5774139d115b" xml:space="preserve">
     <value>Lieutenants</value>
   </data>
@@ -3462,9 +3477,6 @@ This checkout has modified tracked files.</value>
   </data>
   <data name="Text_57fd7a0cf33f" xml:space="preserve">
     <value>Selected</value>
-  </data>
-  <data name="Text_5816cb604280" xml:space="preserve">
-    <value>Requires NativeMods</value>
   </data>
   <data name="Text_581dec3ed74b" xml:space="preserve">
     <value>LAST COMMIT</value>
@@ -3552,9 +3564,6 @@ Current saves are unchanged. This backup will no longer be available to restore.
   <data name="Text_5a2a9ccda1eb" xml:space="preserve">
     <value>The older version could not be chosen (git exit {0}).</value>
   </data>
-  <data name="Text_5a2f4e27bf22" xml:space="preserve">
-    <value>The NativeMods archive holds an unsafe path, {0}.</value>
-  </data>
   <data name="Text_5a56864947f6" xml:space="preserve">
     <value>No leagues</value>
   </data>
@@ -3605,9 +3614,6 @@ Current saves are unchanged. This backup will no longer be available to restore.
   </data>
   <data name="Text_5c1a1026eda3" xml:space="preserve">
     <value>Everything is in place. Press Play in Waypoint to start the servers and the game. LocalExile has its own game settings, so your normal Path of Exile keeps its own.</value>
-  </data>
-  <data name="Text_5c326651cfc4" xml:space="preserve">
-    <value>NativeMods preference saved.</value>
   </data>
   <data xml:space="preserve" name="Text_5c412a262086">
     <value>Game</value>
@@ -3665,6 +3671,9 @@ Current saves are unchanged. This backup will no longer be available to restore.
   </data>
   <data xml:space="preserve" name="Text_5e9647ccdc6e">
     <value>Choose a part of the interface to edit. Light and dark colors are stored separately. Editing a preset creates your Custom scheme.</value>
+  </data>
+  <data name="Text_5ea95359987b" xml:space="preserve">
+    <value>Install LECE mod {0}?</value>
   </data>
   <data name="Text_5eb47e8ce8a7" xml:space="preserve">
     <value>Back to main</value>
@@ -3757,6 +3766,9 @@ Search limits reached; other checkouts may exist. Browse to any location.</value
   <data name="Text_60941b3ce6ff" xml:space="preserve">
     <value>Your old LocalExile is deleted, and the game client moved here. Your old saves are still in {0}.</value>
   </data>
+  <data name="Text_60a209a4d7b3" xml:space="preserve">
+    <value>LECE</value>
+  </data>
   <data name="Text_60ac7167f87b" xml:space="preserve">
     <value>This LocalExile works only with the Path of Exile {0} client, and the client in this folder is {1}. LocalExile needs an update that supports {1}. Your saves, accounts and login keys stay.</value>
   </data>
@@ -3804,6 +3816,9 @@ Search limits reached; other checkouts may exist. Browse to any location.</value
   </data>
   <data name="Text_61755957b7ec" xml:space="preserve">
     <value>Switched to {0}</value>
+  </data>
+  <data name="Text_618769478f75" xml:space="preserve">
+    <value>The LECE bundle is missing {0}.</value>
   </data>
   <data name="Text_619e3be216f3" xml:space="preserve">
     <value>Delete account…</value>
@@ -3858,6 +3873,9 @@ Search limits reached; other checkouts may exist. Browse to any location.</value
   </data>
   <data xml:space="preserve" name="Text_62d7d2203fb2">
     <value>Mods off in launch profile (Game_MODS=0)</value>
+  </data>
+  <data name="Text_62eb65bd3c73" xml:space="preserve">
+    <value>LECE disabled. The game will launch without the extender.</value>
   </data>
   <data xml:space="preserve" name="Text_62ec07997eff">
     <value>Gateway stopped</value>
@@ -3966,6 +3984,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_652e32ff2169" xml:space="preserve">
     <value>Walk maps · Frida. Saves area layout data as the game loads new areas. Optional; attaches only to this checkout's patched client. Existing captures are kept.</value>
   </data>
+  <data name="Text_653f7395dd94" xml:space="preserve">
+    <value>Installing LECE…</value>
+  </data>
   <data name="Text_654cf2f053de" xml:space="preserve">
     <value>Standalone version</value>
   </data>
@@ -4020,6 +4041,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_66c9ab177708" xml:space="preserve">
     <value>Maximum</value>
   </data>
+  <data name="Text_66cdf7d3e93f" xml:space="preserve">
+    <value>Enable LECE</value>
+  </data>
   <data name="Text_66d94a7468b2" xml:space="preserve">
     <value>the Windows registry</value>
   </data>
@@ -4071,6 +4095,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_67e752c9b009" xml:space="preserve">
     <value>Exarch</value>
   </data>
+  <data name="Text_67f4e34b5f94" xml:space="preserve">
+    <value>Install LECE client payload</value>
+  </data>
   <data xml:space="preserve" name="Text_67fdcd462dc5">
     <value>Restore saves replaces progress after confirmation. Mod choices restore separately and require Gateway stopped.</value>
   </data>
@@ -4091,6 +4118,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_68342976d01d" xml:space="preserve">
     <value>Paste the item's text above.</value>
+  </data>
+  <data name="Text_68448bff9f60" xml:space="preserve">
+    <value>LECE runtime files are incomplete. Reinstall or verify LECE in Settings.</value>
   </data>
   <data name="Text_6853d7de9adb" xml:space="preserve">
     <value>Two implicits: 1 in</value>
@@ -4461,6 +4491,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_735beee2e390" xml:space="preserve">
     <value>Minimum</value>
   </data>
+  <data name="Text_7361e548af05" xml:space="preserve">
+    <value>Downloading LECE {0}…</value>
+  </data>
   <data name="Text_736ecab62973" xml:space="preserve">
     <value>Gold key</value>
   </data>
@@ -4785,9 +4818,6 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_7bacc99e13ee" xml:space="preserve">
     <value>Only a {0} client was found, so this copy moves to the last LocalExile made for it.</value>
   </data>
-  <data name="Text_7bc04f6ccf5c" xml:space="preserve">
-    <value>Validating NativeMods bundle…</value>
-  </data>
   <data name="Text_7bc17e5802cf" xml:space="preserve">
     <value>This folder is not there: it may have been moved or renamed, or its drive is not connected. Nothing has been changed.</value>
   </data>
@@ -4839,9 +4869,6 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_7d0a4fb5a543" xml:space="preserve">
     <value>Linked to {0}</value>
   </data>
-  <data name="Text_7d20ef9b50c7" xml:space="preserve">
-    <value>Downloading NativeMods {0} ({1:P0})…</value>
-  </data>
   <data name="Text_7d2f06d53231" xml:space="preserve">
     <value>Recheck requirements and refresh this setup, including client preparation. Close the game and stop servers first.</value>
   </data>
@@ -4874,6 +4901,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_7e1b0d5641f2" xml:space="preserve">
     <value>Account</value>
+  </data>
+  <data name="Text_7e2375968a29" xml:space="preserve">
+    <value>Cannot modify LECE in a linked Client folder.</value>
   </data>
   <data xml:space="preserve" name="Text_7e345470de24">
     <value>Patch</value>
@@ -4929,6 +4959,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_7f8ba52ba5d8" xml:space="preserve">
     <value>The ready-to-play release (recommended)</value>
   </data>
+  <data name="Text_7fc4ec9a335c" xml:space="preserve">
+    <value>The LECE archive contains more than {0} files.</value>
+  </data>
   <data xml:space="preserve" name="Text_7fd994d683da">
     <value>Search branch names, PR titles, authors or commit hashes</value>
   </data>
@@ -4947,11 +4980,11 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8084a51b3c64" xml:space="preserve">
     <value>Str</value>
   </data>
+  <data name="Text_8086639ebb70" xml:space="preserve">
+    <value>Checking GitHub for the latest LECE release…</value>
+  </data>
   <data xml:space="preserve" name="Text_808fc010f815">
     <value>{0}: {1} at backup</value>
-  </data>
-  <data name="Text_80932a87ef60" xml:space="preserve">
-    <value>This folder's Client is a link to another folder; NativeMods requires a local copy of Client.</value>
   </data>
   <data name="Text_809765cacb05" xml:space="preserve">
     <value>This league needs this mod. LocalExile does not load the league while the mod is not installed or is turned off. Untick it to take it off the list.</value>
@@ -4977,9 +5010,6 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_81571a390103" xml:space="preserve">
     <value>Entrance and exit</value>
   </data>
-  <data name="Text_81594954af1a" xml:space="preserve">
-    <value>Client/version.dll is missing. Reinstall the NativeMods extender.</value>
-  </data>
   <data name="Text_815c157dc783" xml:space="preserve">
     <value>Copying them into this LocalExile; anything already here is set aside.</value>
   </data>
@@ -4997,9 +5027,6 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_821acaae8b95" xml:space="preserve">
     <value>Update in place: it needs no extra space, but {0} is removed from this PC.</value>
-  </data>
-  <data name="Text_821d57b85c7a" xml:space="preserve">
-    <value>The NativeMods bundle is missing {0}.</value>
   </data>
   <data name="Text_827f97b449fa" xml:space="preserve">
     <value>This league has a missing or cyclic parent chain. Restore its definition before editing.</value>
@@ -5148,14 +5175,8 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8624ca0fcb3c" xml:space="preserve">
     <value>Brush</value>
   </data>
-  <data name="Text_8647a57480fa" xml:space="preserve">
-    <value>Cannot install NativeMods into a linked Client folder. Make a copy of the game client first.</value>
-  </data>
   <data name="Text_865fa5f68659" xml:space="preserve">
     <value>Settings not exposed to Waypoint</value>
-  </data>
-  <data name="Text_86979c6115c9" xml:space="preserve">
-    <value>Uninstall NativeMods extender?</value>
   </data>
   <data name="Text_86a8e432b7e3" xml:space="preserve">
     <value>No saved items yet. Make one and press Save.</value>
@@ -5180,6 +5201,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data name="Text_87675db83a32" xml:space="preserve">
     <value>Ingredients</value>
+  </data>
+  <data name="Text_87800e29c299" xml:space="preserve">
+    <value>LECE is enabled in Settings, but the extender is not installed. Install it in Settings or turn LECE off.</value>
   </data>
   <data name="Text_8787fab8d301" xml:space="preserve">
     <value>Only the published AppImage updates itself</value>
@@ -5391,11 +5415,11 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8c59f41492c9" xml:space="preserve">
     <value>Map Drop</value>
   </data>
+  <data name="Text_8c767879fec5" xml:space="preserve">
+    <value>Update LECE cache</value>
+  </data>
   <data name="Text_8c9e70a32535" xml:space="preserve">
     <value>Open lab layout</value>
-  </data>
-  <data name="Text_8d035d711720" xml:space="preserve">
-    <value>Deployed NativeMods client payload for {0}.</value>
   </data>
   <data name="Text_8d099abe78af" xml:space="preserve">
     <value>When I close the window</value>
@@ -5427,14 +5451,8 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8d616d350961" xml:space="preserve">
     <value>15 min</value>
   </data>
-  <data name="Text_8d675c5b178f" xml:space="preserve">
-    <value>NativeMods is enabled in Settings, but the extender is not installed. Install it in Settings or turn NativeMods off.</value>
-  </data>
   <data name="Text_8d968910c8ff" xml:space="preserve">
     <value>Downloading from Steam. {0}</value>
-  </data>
-  <data name="Text_8d97f135f47e" xml:space="preserve">
-    <value>Installed NativeMods extender {0} ({1}).</value>
   </data>
   <data name="Text_8d99a834e478" xml:space="preserve">
     <value>Changes require the game and all LocalExile services to stay stopped until the operation finishes.</value>
@@ -5457,9 +5475,6 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_8de4d4dac04c" xml:space="preserve">
     <value>gen 2</value>
   </data>
-  <data name="Text_8e020bd1ba01" xml:space="preserve">
-    <value>The extracted NativeMods bundle exceeds the 512 MB size limit.</value>
-  </data>
   <data name="Text_8e18a81993ce" xml:space="preserve">
     <value>client not running</value>
   </data>
@@ -5471,9 +5486,6 @@ Switching to it builds and runs that code on this computer with your rights, liv
   </data>
   <data xml:space="preserve" name="Text_8e3cda3b4f8b">
     <value>Local HEAD unavailable</value>
-  </data>
-  <data name="Text_8e40b9dad0af" xml:space="preserve">
-    <value>Choose a NativeMods dist/win-x64 folder</value>
   </data>
   <data name="Text_8e5407e6fdc9" xml:space="preserve">
     <value>Rename a profile</value>
@@ -5710,6 +5722,9 @@ Switching to it builds and runs that code on this computer with your rights, liv
   <data name="Text_94e14eed87ef" xml:space="preserve">
     <value>client (pid {0}) closed</value>
   </data>
+  <data name="Text_94f14913db82" xml:space="preserve">
+    <value>Close Path of Exile before changing LECE.</value>
+  </data>
   <data name="Text_94fac69c8653" xml:space="preserve">
     <value>Give LocalExile its own game settings</value>
   </data>
@@ -5779,9 +5794,6 @@ Dependencies: {3}
   </data>
   <data name="Text_96696ebb5f8d" xml:space="preserve">
     <value>What to copy</value>
-  </data>
-  <data name="Text_966a990b0178" xml:space="preserve">
-    <value>The NativeMods archive contains more than {0} files.</value>
   </data>
   <data name="Text_966e3d979990" xml:space="preserve">
     <value>Use 3–48 English letters, numbers, spaces, underscores or hyphens, starting with a letter.</value>
@@ -5942,9 +5954,6 @@ Dependencies: {3}
   <data name="Text_9a05eeed8b20" xml:space="preserve">
     <value>Give item uses the Waypoint Tools mod, and no running game has it loaded. Play, turn it on in Mods if it is off, enter an area with a character, then give the item again.</value>
   </data>
-  <data name="Text_9a1bb325a41c" xml:space="preserve">
-    <value>Cannot run NativeMods with a linked Client folder. Make a copy of the game client or turn NativeMods off in Settings.</value>
-  </data>
   <data name="Text_9a2ad8cb272e" xml:space="preserve">
     <value>Deleted {0} saved items</value>
   </data>
@@ -5996,9 +6005,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_9b41ba20b8a3" xml:space="preserve">
     <value>Not loaded</value>
-  </data>
-  <data name="Text_9b5894c9b425" xml:space="preserve">
-    <value>Installing NativeMods {0}…</value>
   </data>
   <data xml:space="preserve" name="Text_9b6f051b7ea9">
     <value>Use this checkout’s local runtime wrapper when present</value>
@@ -6102,9 +6108,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_9d4fdb63fa4f" xml:space="preserve">
     <value>Look for a newer Waypoint release whenever it starts (release builds)</value>
   </data>
-  <data name="Text_9d53cfcd6786" xml:space="preserve">
-    <value>The NativeMods archive exceeds the 256 MB size limit.</value>
-  </data>
   <data name="Text_9d64ce84e2c3" xml:space="preserve">
     <value>Remove {0}?</value>
   </data>
@@ -6116,6 +6119,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_9da9ae7b30ae" xml:space="preserve">
     <value>No modifier is worded like this</value>
+  </data>
+  <data name="Text_9db6f201687e" xml:space="preserve">
+    <value>This folder's Client is a link to another folder; LECE requires a local copy of Client.</value>
   </data>
   <data name="Text_9dc3902589e5" xml:space="preserve">
     <value>Settings saved. Each setting shows when it takes effect.</value>
@@ -6158,6 +6164,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_9ecdfa3146b3" xml:space="preserve">
     <value>Nature and elements</value>
+  </data>
+  <data name="Text_9ee910e05717" xml:space="preserve">
+    <value>Enable LECE client extender (opt-in)</value>
   </data>
   <data name="Text_9ee98bd65288" xml:space="preserve">
     <value>{0} is made for an isolated league, whose characters and rewards never reach Standard. It can't be turned on in a league that leads to Standard.</value>
@@ -6252,6 +6261,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data xml:space="preserve" name="Text_a1ac9a887b35">
     <value>Verifying ownership of every required listening port.</value>
   </data>
+  <data name="Text_a1f461ca3723" xml:space="preserve">
+    <value>Install LECE</value>
+  </data>
   <data name="Text_a20471ca67eb" xml:space="preserve">
     <value>LocalExile {0} needs the Path of Exile {1} client, and this PC has only {2}. After this update you could not play until you have a {1} client.</value>
   </data>
@@ -6263,9 +6275,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_a266fe9c4d1d" xml:space="preserve">
     <value>MEMORY</value>
-  </data>
-  <data name="Text_a291bca1429a" xml:space="preserve">
-    <value>{0} enabled mod(s) include NativeMods client payloads, but NativeMods is currently off in Settings.</value>
   </data>
   <data xml:space="preserve" name="Text_a2b0e1cca90c">
     <value>Reload this enabled mod and its dependents.</value>
@@ -6323,9 +6332,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_a3ac0b8d4d94" xml:space="preserve">
     <value>1.  Gets LocalExile to a folder you choose, or finds the copy you have</value>
-  </data>
-  <data name="Text_a3ae04c50419" xml:space="preserve">
-    <value>NativeMods runtime files are incomplete. Reinstall or verify NativeMods in Settings.</value>
   </data>
   <data name="Text_a3b50c476732" xml:space="preserve">
     <value>State</value>
@@ -6405,6 +6411,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_a511909161e1" xml:space="preserve">
     <value>Layout</value>
   </data>
+  <data name="Text_a529a420d4c9" xml:space="preserve">
+    <value>{0} requires LECE (LocalExile Client Extender). Install and enable LECE in Settings first.</value>
+  </data>
   <data name="Text_a52a8ef55340" xml:space="preserve">
     <value>Switch to #{0}</value>
   </data>
@@ -6441,6 +6450,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_a5d33bfa99ab" xml:space="preserve">
     <value>Recycling</value>
   </data>
+  <data name="Text_a5da29bb1343" xml:space="preserve">
+    <value>Downloading LECE {0} ({1:P0})…</value>
+  </data>
   <data xml:space="preserve" name="Text_a5eeb9656c5c">
     <value>Preparing the local account service for this checkout.</value>
   </data>
@@ -6462,14 +6474,14 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data xml:space="preserve" name="Text_a63d0dedb7bb">
     <value>In game: /mod_{0} {1} · /mod_reload {2}</value>
   </data>
+  <data name="Text_a63d13fd9270" xml:space="preserve">
+    <value>Deployed LECE client payload for {0}.</value>
+  </data>
   <data name="Text_a64988aa2c93" xml:space="preserve">
     <value>BRANCH</value>
   </data>
   <data name="Text_a656107e99c7" xml:space="preserve">
     <value>Statistics</value>
-  </data>
-  <data name="Text_a65627b726a7" xml:space="preserve">
-    <value>NativeMods is enabled in Import patch mode, but Game.patched.exe is not patched with .nmimp.</value>
   </data>
   <data name="Text_a65a4357e343" xml:space="preserve">
     <value>Reload accounts after changing the workspace.</value>
@@ -6548,9 +6560,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data xml:space="preserve" name="Text_a80983dbe5df">
     <value>Needs Gateway running, an enabled built mod, and a client in a playable area (Python + Frida).</value>
-  </data>
-  <data name="Text_a811f76565cd" xml:space="preserve">
-    <value>Close Path of Exile before changing the NativeMods extender.</value>
   </data>
   <data name="Text_a81c1cd77e8e" xml:space="preserve">
     <value>This folder shares the game client of another LocalExile folder: what changes there changes here.</value>
@@ -6701,6 +6710,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data xml:space="preserve" name="Text_acb4bce11dae">
     <value>A workspace operation is in progress.</value>
+  </data>
+  <data name="Text_acd55603f697" xml:space="preserve">
+    <value>Choose a LECE dist/win-x64 folder</value>
   </data>
   <data name="Text_ad050d3449ef" xml:space="preserve">
     <value>Tracked files modified</value>
@@ -6942,6 +6954,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data xml:space="preserve" name="Text_b2d54e04976a">
     <value>PrepareClient completed.</value>
   </data>
+  <data name="Text_b2d6a5d10ed6" xml:space="preserve">
+    <value>LECE is currently off in Settings. You can still install the mod now and enable LECE in Settings later.</value>
+  </data>
   <data name="Text_b2feff991def" xml:space="preserve">
     <value>Log in with your LocalExile account: its name goes in the Email field. Closing the game stops the servers.</value>
   </data>
@@ -6984,6 +6999,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_b3f952e8b678" xml:space="preserve">
     <value>Ring</value>
   </data>
+  <data name="Text_b41ab46bc5b4" xml:space="preserve">
+    <value>Off by default. Loads client-side LECE overlays and plugins for PoE 3.29.3c/3.29.3d without modifying stock Game.exe or game archives.</value>
+  </data>
   <data name="Text_b43c089ad433" xml:space="preserve">
     <value>LocalExile {0} could not be found among the releases.</value>
   </data>
@@ -7022,6 +7040,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_b5022456bffb" xml:space="preserve">
     <value>Scroll to each new line</value>
+  </data>
+  <data name="Text_b56248bed490" xml:space="preserve">
+    <value>{0} requires LECE (LocalExile Client Extender), which is currently off in Settings. Enable LECE now?</value>
   </data>
   <data name="Text_b577118ab9ed" xml:space="preserve">
     <value>Sanity: only modifiers of uniques of the same kind of item</value>
@@ -7071,9 +7092,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data xml:space="preserve" name="Text_b6b099ac3763">
     <value>Color vision</value>
   </data>
-  <data name="Text_b6b72a90ff22" xml:space="preserve">
-    <value>The NativeMods archive contains no files.</value>
-  </data>
   <data name="Text_b6cd626295f1" xml:space="preserve">
     <value>{0} Item</value>
   </data>
@@ -7088,9 +7106,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_b764cdc0eab7" xml:space="preserve">
     <value>Unknown</value>
-  </data>
-  <data name="Text_b76ada2a3c0c" xml:space="preserve">
-    <value>Checking GitHub for the latest NativeMods release…</value>
   </data>
   <data name="Text_b77636c1849a" xml:space="preserve">
     <value>Build LocalExile</value>
@@ -7107,23 +7122,20 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data xml:space="preserve" name="Text_b7ba5c1d1a1a">
     <value>▶  Play</value>
   </data>
-  <data name="Text_b7c39b73e0aa" xml:space="preserve">
-    <value>NativeMods (Client Extender)</value>
-  </data>
   <data xml:space="preserve" name="Text_b7cd0acd1470">
     <value>Protect text contrast</value>
   </data>
   <data xml:space="preserve" name="Text_b7d1e0571f80">
     <value>Workspace inspection failed. Resolve the problem in Settings, then refresh.</value>
   </data>
-  <data name="Text_b7dd58f44241" xml:space="preserve">
-    <value>Update NativeMods</value>
-  </data>
   <data name="Text_b7ef99f143b7" xml:space="preserve">
     <value>Gameplay module · {0}</value>
   </data>
   <data name="Text_b808698f20e7" xml:space="preserve">
     <value>Nothing was switched.</value>
+  </data>
+  <data name="Text_b80cbaae4969" xml:space="preserve">
+    <value>The LECE download exceeds the 256 MB size limit.</value>
   </data>
   <data name="Text_b81f380dbda0" xml:space="preserve">
     <value>The game client in use is half-way to another version. Finish that switch first.</value>
@@ -7175,6 +7187,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_b8f92dd32433" xml:space="preserve">
     <value>Create the league "{0}" in {1} mode? {2} Existing leagues and saves are preserved.</value>
+  </data>
+  <data name="Text_b8fc6d11809c" xml:space="preserve">
+    <value>No LECE release was found on GitHub ({0}).</value>
   </data>
   <data xml:space="preserve" name="Text_b9289f13fa7e">
     <value>Account name (3–32 letters, digits, _ or -)</value>
@@ -7239,9 +7254,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_baaf468928e9" xml:space="preserve">
     <value>Check the server ports</value>
   </data>
-  <data name="Text_baafd15a862d" xml:space="preserve">
-    <value>Install NativeMods mod {0}?</value>
-  </data>
   <data name="Text_bac82328e0cd" xml:space="preserve">
     <value>This module combination is not defined for this league and mode. Unknown combinations are blocked.</value>
   </data>
@@ -7265,9 +7277,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_bb213b706609" xml:space="preserve">
     <value>No leagues currently use this module.</value>
-  </data>
-  <data name="Text_bb3193b6ee6e" xml:space="preserve">
-    <value>Downloading NativeMods {0}…</value>
   </data>
   <data name="Text_bb5e603fa102" xml:space="preserve">
     <value>Next, choose modules and review your league.</value>
@@ -7350,6 +7359,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_bd44702b0d22" xml:space="preserve">
     <value>Link: the folder in use runs the game from this client's folder. Nothing is copied, and what changes there changes here.</value>
   </data>
+  <data name="Text_bd6efebc21c0" xml:space="preserve">
+    <value>LECE (LocalExile Client Extender)</value>
+  </data>
   <data name="Text_bd72c01ccb05" xml:space="preserve">
     <value>Your saves could not be read. Nothing was changed.</value>
   </data>
@@ -7358,6 +7370,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_bd814d6ca441" xml:space="preserve">
     <value>'{0}' is not a socket colour (R, G, B or W)</value>
+  </data>
+  <data name="Text_bd9ef81d5863" xml:space="preserve">
+    <value>The LECE archive holds an unsafe path, {0}.</value>
   </data>
   <data name="Text_bda1ff0862ad" xml:space="preserve">
     <value>Drops that can get it</value>
@@ -7403,6 +7418,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_bf0983d8b412" xml:space="preserve">
     <value>Tracked files unchanged</value>
+  </data>
+  <data name="Text_bf79e7f0c6d3" xml:space="preserve">
+    <value>Client/version.dll is missing. Reinstall LECE.</value>
   </data>
   <data name="Text_bfc5b531a3b4" xml:space="preserve">
     <value>Timed challenge</value>
@@ -7497,9 +7515,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data xml:space="preserve" name="Text_c1ebc7817870">
     <value>Needs attention</value>
   </data>
-  <data name="Text_c1ee908756b7" xml:space="preserve">
-    <value>Could not restore Game.patched.exe while disabling NativeMods: {0}</value>
-  </data>
   <data name="Text_c201813d895d" xml:space="preserve">
     <value>In use: your normal Path of Exile settings ({0}). Choose or create a folder to give LocalExile its own.</value>
   </data>
@@ -7548,6 +7563,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data name="Text_c35c701a7673" xml:space="preserve">
     <value>One icon, wherever this module appears in Waypoint.</value>
   </data>
+  <data name="Text_c3694fc8f910" xml:space="preserve">
+    <value>Uninstall LECE?</value>
+  </data>
   <data name="Text_c36d819e7bc6" xml:space="preserve">
     <value>Use</value>
   </data>
@@ -7584,6 +7602,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   <data xml:space="preserve" name="Text_c4ba5e396f03">
     <value>Automatic save backups before mod changes</value>
   </data>
+  <data name="Text_c4c57268bc7d" xml:space="preserve">
+    <value>{0} requires LECE (LocalExile Client Extender), which is currently off in Settings. Enable LECE in Settings first.</value>
+  </data>
   <data name="Text_c4f598c6c316" xml:space="preserve">
     <value>2 of 2 · Modules and review</value>
   </data>
@@ -7595,9 +7616,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_c5132d954d7b" xml:space="preserve">
     <value>Remember this for next time</value>
-  </data>
-  <data name="Text_c5240cc93783" xml:space="preserve">
-    <value>NativeMods preflight check failed.</value>
   </data>
   <data name="Text_c533559f1887" xml:space="preserve">
     <value>{0} allows only the modules and mods it names, not {1}.</value>
@@ -7622,6 +7640,9 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_c5bb39f523b4" xml:space="preserve">
     <value>Installing Frida …</value>
+  </data>
+  <data name="Text_c5fd97d15d72" xml:space="preserve">
+    <value>Installed LECE {0} ({1}).</value>
   </data>
   <data name="Text_c614098d531e" xml:space="preserve">
     <value>Lets Waypoint's tools reach the game without the client control bridge: the item crafter gives its items through it.</value>
@@ -7652,9 +7673,6 @@ Owned servers will stop. Automatic backup is {2}. Source, client and login keys 
   </data>
   <data name="Text_c6d5a902b1fb" xml:space="preserve">
     <value>Remove repository</value>
-  </data>
-  <data name="Text_c6df5e815a88" xml:space="preserve">
-    <value>Choose a NativeMods release archive (.zip)</value>
   </data>
   <data name="Text_c6edad1de780" xml:space="preserve">
     <value>Could not minimize to tray: </value>
@@ -7734,9 +7752,6 @@ Last reported Gateway event. Open Gateway output for details.</value>
   </data>
   <data name="Text_c83931177471" xml:space="preserve">
     <value>This is not an item: copy one with Ctrl+C in Path of Building or in the game.</value>
-  </data>
-  <data name="Text_c852137f5878" xml:space="preserve">
-    <value>No NativeMods release was found on GitHub ({0}).</value>
   </data>
   <data name="Text_c86ca7b723e9" xml:space="preserve">
     <value>A mod that runs in every league. Untick it to take it off the list.</value>
@@ -7971,6 +7986,9 @@ Client: {2}</value>
   <data name="Text_ce29b7f85b9e" xml:space="preserve">
     <value>Up to date</value>
   </data>
+  <data name="Text_ce42b2b444ae" xml:space="preserve">
+    <value>Installing LECE {0}…</value>
+  </data>
   <data name="Text_ce6e37f200be" xml:space="preserve">
     <value>Generating map …</value>
   </data>
@@ -8130,6 +8148,9 @@ Client: {2}</value>
   <data name="Text_d3b65b039981" xml:space="preserve">
     <value>{0} is not built yet: start the servers once (live.ps1 builds it)</value>
   </data>
+  <data name="Text_d3be01662f19" xml:space="preserve">
+    <value>The extracted LECE bundle exceeds the 512 MB size limit.</value>
+  </data>
   <data name="Text_d3c3517c3d57" xml:space="preserve">
     <value>LocalExile {0} is already installed here.</value>
   </data>
@@ -8229,9 +8250,6 @@ Client: {2}</value>
   <data xml:space="preserve" name="Text_d68761cc1eb2">
     <value>Text size</value>
   </data>
-  <data name="Text_d69500c2c95e" xml:space="preserve">
-    <value>Update NativeMods cache</value>
-  </data>
   <data name="Text_d6961e5e450e" xml:space="preserve">
     <value>Everything is installed.</value>
   </data>
@@ -8319,9 +8337,6 @@ Client: {2}</value>
   <data name="Text_d848702976bf" xml:space="preserve">
     <value>Leave your current LocalExile as it is. Each copy keeps its own progress.</value>
   </data>
-  <data name="Text_d848a5144b5a" xml:space="preserve">
-    <value>Install NativeMods client payload</value>
-  </data>
   <data name="Text_d869e1c9fe5a" xml:space="preserve">
     <value>Exit cancelled. Close the game before stopping services.</value>
   </data>
@@ -8348,6 +8363,9 @@ Client: {2}</value>
   </data>
   <data name="Text_d92649c8a743" xml:space="preserve">
     <value>(no area)</value>
+  </data>
+  <data name="Text_d934134d22a7" xml:space="preserve">
+    <value>Choose a LECE release archive (.zip)</value>
   </data>
   <data name="Text_d94343f8f050" xml:space="preserve">
     <value>Update anyway</value>
@@ -8502,11 +8520,17 @@ Dependencies: {2}
   <data xml:space="preserve" name="Text_ddc95fd087c9">
     <value>Prepare the existing client copy using LocalExile's Auth and Patch tools. Existing keys are retained. Missing keys and Game.patched.exe are created, and the copy's gateway list is set to localhost. Existing prepared executables are never overwritten.</value>
   </data>
+  <data name="Text_ddcaf13eaf4f" xml:space="preserve">
+    <value>Includes a LECE client payload. Enable LECE in Settings for full client features.</value>
+  </data>
   <data name="Text_ddeb42b088c7" xml:space="preserve">
     <value>Steam has {0}.</value>
   </data>
   <data xml:space="preserve" name="Text_ddf65dfc3807">
     <value>No backups yet. Use Back up now to save a copy of your current progress.</value>
+  </data>
+  <data name="Text_de145e0ca17d" xml:space="preserve">
+    <value>Requires LECE (LocalExile Client Extender). Install and enable it in Settings.</value>
   </data>
   <data name="Text_de2a5f6b153d" xml:space="preserve">
     <value>Create your first account to get started. Characters are created in the game.</value>
@@ -8555,6 +8579,9 @@ Dependencies: {2}
   </data>
   <data name="Text_df59cd0e567a" xml:space="preserve">
     <value>This checkout is older than the launcher hooks, so its Gateway cannot list commands: pull the server's main branch.</value>
+  </data>
+  <data name="Text_df6935185e64" xml:space="preserve">
+    <value>The selected LECE bundle does not include version.dll required for Proxy mode.</value>
   </data>
   <data name="Text_dfa5992a4fd0" xml:space="preserve">
     <value>Check dependencies</value>
@@ -8621,6 +8648,9 @@ Dependencies: {2}
   </data>
   <data name="Text_e0f52bc19754" xml:space="preserve">
     <value>Client\ has neither Content.ggpk (standalone) nor Bundles2\_.index.bin (Steam)</value>
+  </data>
+  <data name="Text_e0fe54da84af" xml:space="preserve">
+    <value>LECE preference saved.</value>
   </data>
   <data xml:space="preserve" name="Text_e10d850954a8">
     <value>Rose</value>
@@ -8730,9 +8760,6 @@ Dependencies: {2}
   </data>
   <data xml:space="preserve" name="Text_e30ce05d3185">
     <value>More interface colors</value>
-  </data>
-  <data name="Text_e32dc1087901" xml:space="preserve">
-    <value>Includes a NativeMods client payload. Enable NativeMods in Settings for full client features.</value>
   </data>
   <data name="Text_e33cc52f3308" xml:space="preserve">
     <value>Kill experience</value>
@@ -8844,9 +8871,6 @@ Dependencies: {2}
   </data>
   <data name="Text_e64a3e6ff925" xml:space="preserve">
     <value>Area layout capture</value>
-  </data>
-  <data name="Text_e64aad043581" xml:space="preserve">
-    <value>The NativeMods download exceeds the 256 MB size limit.</value>
   </data>
   <data name="Text_e66094b9faf9" xml:space="preserve">
     <value>You don't have a release yet</value>
@@ -9040,6 +9064,9 @@ Dependencies: {2}
   <data name="Text_eaee391f73bd" xml:space="preserve">
     <value>Checking the game client</value>
   </data>
+  <data name="Text_eb010acd9b5b" xml:space="preserve">
+    <value>{0} requires LECE (LocalExile Client Extender), which does not support client build {1} (supported: 3.29.3c, 3.29.3d).</value>
+  </data>
   <data name="Text_eb1a70e39274" xml:space="preserve">
     <value>Discard</value>
   </data>
@@ -9226,6 +9253,9 @@ Dependencies: {2}
   <data xml:space="preserve" name="Text_ef7e1ae10439">
     <value>Build failed / waiting</value>
   </data>
+  <data name="Text_ef8025a349fb" xml:space="preserve">
+    <value>The LECE archive contains no files.</value>
+  </data>
   <data name="Text_ef93bf3045a7" xml:space="preserve">
     <value>FreshSaves completed.</value>
   </data>
@@ -9294,6 +9324,9 @@ Dependencies: {2}
   </data>
   <data name="Text_f1b7505afa5c" xml:space="preserve">
     <value>Social</value>
+  </data>
+  <data name="Text_f1bc0e918f2d" xml:space="preserve">
+    <value>LECE enabled ({0}).</value>
   </data>
   <data name="Text_f1fd5ed417a0" xml:space="preserve">
     <value>MB, working set</value>
@@ -9526,9 +9559,6 @@ Mods at backup: </value>
   <data name="Text_f73bbf129e06" xml:space="preserve">
     <value>Play, mods and accounts. Waypoint keeps LocalExile up to date.</value>
   </data>
-  <data name="Text_f74d052b89ff" xml:space="preserve">
-    <value>The NativeMods bundle is missing required runtime file {0}.</value>
-  </data>
   <data name="Text_f75fb17e58b6" xml:space="preserve">
     <value>Choose a mod folder (with its mod.json)</value>
   </data>
@@ -9582,6 +9612,9 @@ Mods at backup: </value>
   </data>
   <data name="Text_f8f49a355205" xml:space="preserve">
     <value>names are 3–32 letters, digits, _ or -</value>
+  </data>
+  <data name="Text_f8fdc6337b21" xml:space="preserve">
+    <value>LECE required for {0}</value>
   </data>
   <data name="Text_f902df3c3516" xml:space="preserve">
     <value>{0} → {1}</value>
@@ -9750,9 +9783,6 @@ Mods at backup: </value>
   </data>
   <data name="Text_fc5e4f92ee14" xml:space="preserve">
     <value>For developers: use this folder itself instead of a copy. LocalExile changes files there, and a Path of Exile update in that folder can break this LocalExile.</value>
-  </data>
-  <data name="Text_fc81f966d0f6" xml:space="preserve">
-    <value>NativeMods extender uninstalled cleanly.</value>
   </data>
   <data xml:space="preserve" name="Text_fca91d59bc5a">
     <value>Choose your checkout to get started.</value>

@@ -62,6 +62,11 @@ public static class NativeModsExtender
     public static string GetShimLogPath(string root) =>
         Path.Combine(root, "logs", "nativemods-shim.log");
 
+    /// <summary>Fast synchronous check that the LECE shim and managed host directory are present on disk.</summary>
+    public static bool IsInstalledOnDisk(string root) =>
+        File.Exists(WaypointExtenderManager.GetNativeShimPath(root))
+        && Directory.Exists(WaypointExtenderManager.GetManagedHostDir(root));
+
     /// <summary>Inspects the LocalExile folder without mutating any files.</summary>
     public static async Task<NativeModsHealth> GetHealthAsync(
         string root,
@@ -109,10 +114,10 @@ public static class NativeModsExtender
         }
 
         if (isLink)
-            diagnostics.Add(L.Text("This folder's Client is a link to another folder; NativeMods requires a local copy of Client."));
+            diagnostics.Add(L.Text("This folder's Client is a link to another folder; LECE requires a local copy of Client."));
 
         if (detectedBuild is not null && !buildSupported)
-            diagnostics.Add(L.Text("Client build {0} is not supported by NativeMods (supported: 3.29.3c, 3.29.3d).", detectedBuild));
+            diagnostics.Add(L.Text("Client build {0} is not supported by LECE (supported: 3.29.3c, 3.29.3d).", detectedBuild));
 
         if (isReleaseInstall && effectiveMode == ExtenderInstallMode.ImportTable)
             diagnostics.Add(L.Text("Release installs check Game.patched.exe file size on launch and overwrite .nmimp import patches. Use Proxy (version.dll) mode for release installs."));
@@ -132,9 +137,9 @@ public static class NativeModsExtender
         if (optedIn && status.IsInstalled)
         {
             if (effectiveMode == ExtenderInstallMode.ProxyVersionDll && !status.ProxyDllPresent)
-                diagnostics.Add(L.Text("NativeMods is enabled in Proxy mode, but Client/version.dll is not active."));
+                diagnostics.Add(L.Text("LECE is enabled in Proxy mode, but Client/version.dll is not active."));
             if (effectiveMode == ExtenderInstallMode.ImportTable && !status.PeImportVerified)
-                diagnostics.Add(L.Text("NativeMods is enabled in Import patch mode, but Game.patched.exe is not patched with .nmimp."));
+                diagnostics.Add(L.Text("LECE is enabled in Import patch mode, but Game.patched.exe is not patched with .nmimp."));
         }
 
         // Check .merged-cache status for enabled datPatches mods.
@@ -194,7 +199,7 @@ public static class NativeModsExtender
         if (ClientVersions.Layout(root) == ClientLayout.Link)
         {
             var health = await GetHealthAsync(root, optedIn, isReleaseInstall, mode, patcher, stop);
-            return new(false, L.Text("Cannot install NativeMods into a linked Client folder. Make a copy of the game client first."), health);
+            return new(false, L.Text("Cannot install LECE into a linked Client folder. Make a copy of the game client first."), health);
         }
 
         if (isReleaseInstall && mode == ExtenderInstallMode.ImportTable)
@@ -206,7 +211,7 @@ public static class NativeModsExtender
         if (mode == ExtenderInstallMode.ProxyVersionDll && string.IsNullOrWhiteSpace(bundle.ProxyVersionDllPath))
         {
             var health = await GetHealthAsync(root, optedIn, isReleaseInstall, mode, patcher, stop);
-            return new(false, L.Text("The selected NativeMods bundle does not include version.dll required for Proxy mode."), health);
+            return new(false, L.Text("The selected LECE bundle does not include version.dll required for Proxy mode."), health);
         }
 
         string clientDir = WaypointExtenderManager.GetClientDir(root);
@@ -216,7 +221,7 @@ public static class NativeModsExtender
             if (build is not null && !IsBuildSupported(build))
             {
                 var health = await GetHealthAsync(root, optedIn, isReleaseInstall, mode, patcher, stop);
-                return new(false, L.Text("Client build {0} is not supported by NativeMods (supported: 3.29.3c, 3.29.3d).", build), health);
+                return new(false, L.Text("Client build {0} is not supported by LECE (supported: 3.29.3c, 3.29.3d).", build), health);
             }
         }
 
@@ -278,7 +283,7 @@ public static class NativeModsExtender
         }
 
         var finalHealth = await GetHealthAsync(root, optedIn, isReleaseInstall, mode, patcher, stop);
-        return new(true, L.Text("Installed NativeMods extender {0} ({1}).", bundle.Version, ModeLabel(mode)), finalHealth);
+        return new(true, L.Text("Installed LECE {0} ({1}).", bundle.Version, ModeLabel(mode)), finalHealth);
     }
 
     /// <summary>
@@ -296,7 +301,7 @@ public static class NativeModsExtender
         if (ClientVersions.Layout(root) == ClientLayout.Link)
         {
             var health = await GetHealthAsync(root, enabled, isReleaseInstall, mode, patcher, stop);
-            return new(false, L.Text("Cannot modify NativeMods in a linked Client folder."), health);
+            return new(false, L.Text("Cannot modify LECE in a linked Client folder."), health);
         }
 
         patcher ??= CreateDefaultPatcher(root);
@@ -321,13 +326,13 @@ public static class NativeModsExtender
                     if (!unpatch.Succeeded)
                     {
                         var failedHealth = await GetHealthAsync(root, false, isReleaseInstall, mode, patcher, stop);
-                        return new(false, L.Text("Could not restore Game.patched.exe while disabling NativeMods: {0}", unpatch.Message), failedHealth);
+                        return new(false, L.Text("Could not restore Game.patched.exe while disabling LECE: {0}", unpatch.Message), failedHealth);
                     }
                 }
             }
 
             var offHealth = await GetHealthAsync(root, false, isReleaseInstall, mode, patcher, stop);
-            return new(true, L.Text("NativeMods disabled. The game will launch without the extender."), offHealth);
+            return new(true, L.Text("LECE disabled. The game will launch without the extender."), offHealth);
         }
 
         // Enabling (opt-in ON)
@@ -342,13 +347,13 @@ public static class NativeModsExtender
         if (build is not null && !IsBuildSupported(build))
         {
             var health = await GetHealthAsync(root, false, isReleaseInstall, mode, patcher, stop);
-            return new(false, L.Text("Client build {0} is not supported by NativeMods (supported: 3.29.3c, 3.29.3d).", build), health);
+            return new(false, L.Text("Client build {0} is not supported by LECE (supported: 3.29.3c, 3.29.3d).", build), health);
         }
 
         if (!File.Exists(WaypointExtenderManager.GetNativeShimPath(root)) || !Directory.Exists(WaypointExtenderManager.GetManagedHostDir(root)))
         {
             var health = await GetHealthAsync(root, false, isReleaseInstall, mode, patcher, stop);
-            return new(false, L.Text("Install the NativeMods extender first before enabling it."), health);
+            return new(false, L.Text("Install LECE first before enabling it."), health);
         }
 
         if (mode == ExtenderInstallMode.ProxyVersionDll)
@@ -377,7 +382,7 @@ public static class NativeModsExtender
                 else
                 {
                     var failedHealth = await GetHealthAsync(root, false, isReleaseInstall, mode, patcher, stop);
-                    return new(false, L.Text("Client/version.dll is missing. Reinstall the NativeMods extender."), failedHealth);
+                    return new(false, L.Text("Client/version.dll is missing. Reinstall LECE."), failedHealth);
                 }
             }
         }
@@ -416,10 +421,10 @@ public static class NativeModsExtender
         }
 
         var onHealth = await GetHealthAsync(root, true, isReleaseInstall, mode, patcher, stop);
-        return new(true, L.Text("NativeMods enabled ({0}).", ModeLabel(mode)), onHealth);
+        return new(true, L.Text("LECE enabled ({0}).", ModeLabel(mode)), onHealth);
     }
 
-    /// <summary>Cleanly removes the NativeMods extender, restoring <c>Game.patched.exe</c> and never modifying <c>Game.exe</c>.</summary>
+    /// <summary>Cleanly removes the LECE extender, restoring <c>Game.patched.exe</c> and never modifying <c>Game.exe</c>.</summary>
     public static async Task<NativeModsOperationResult> UninstallAsync(
         string root,
         bool removeClientMods,
@@ -430,7 +435,7 @@ public static class NativeModsExtender
         if (ClientVersions.Layout(root) == ClientLayout.Link)
         {
             var health = await GetHealthAsync(root, optedIn: false, isReleaseInstall, null, patcher, stop);
-            return new(false, L.Text("Cannot modify NativeMods in a linked Client folder."), health);
+            return new(false, L.Text("Cannot modify LECE in a linked Client folder."), health);
         }
 
         patcher ??= CreateDefaultPatcher(root);
@@ -466,14 +471,14 @@ public static class NativeModsExtender
         if (File.Exists(parked)) File.Delete(parked);
 
         var finalHealth = await GetHealthAsync(root, optedIn: false, isReleaseInstall, null, patcher, stop);
-        return new(result.Succeeded, result.Succeeded ? L.Text("NativeMods extender uninstalled cleanly.") : result.Message, finalHealth);
+        return new(result.Succeeded, result.Succeeded ? L.Text("LECE uninstalled cleanly.") : result.Message, finalHealth);
     }
 
     /// <summary>
     /// Builds the process environment overrides for launching the game client via <c>live.ps1</c> or <c>LocalExile.exe</c>.
-    /// When <paramref name="optedIn"/> is true, explicitly injects <c>NATIVEMODS_*</c> paths (converted to <c>Z:\...</c> on Linux)
+    /// When <paramref name="optedIn"/> is true, explicitly injects <c>LECE_*</c> and <c>NATIVEMODS_*</c> paths (converted to <c>Z:\...</c> on Linux)
     /// and appends <c>version=n,b</c> to <c>WINEDLLOVERRIDES</c> on Linux in <see cref="ExtenderInstallMode.ProxyVersionDll"/> mode.
-    /// When <paramref name="optedIn"/> is false, explicitly strips all <c>NATIVEMODS_*</c> variables and any <c>version=n,b</c> override.
+    /// When <paramref name="optedIn"/> is false, explicitly strips all <c>LECE_*</c> and <c>NATIVEMODS_*</c> variables and any <c>version=n,b</c> override.
     /// </summary>
     public static Dictionary<string, string?> BuildLaunchEnvironment(
         string root,
@@ -485,6 +490,11 @@ public static class NativeModsExtender
         var env = new Dictionary<string, string?>(StringComparer.Ordinal);
         if (!optedIn)
         {
+            env["LECE_HOST_DIR"] = null;
+            env["LECE_ADDRESSES_DIR"] = null;
+            env["LECE_MODS_DIR"] = null;
+            env["LECE_LOG_PATH"] = null;
+            env["LECE_MERGED_CACHE_DIR"] = null;
             env["NATIVEMODS_HOST_DIR"] = null;
             env["NATIVEMODS_ADDRESSES_DIR"] = null;
             env["NATIVEMODS_MODS_DIR"] = null;
@@ -507,10 +517,19 @@ public static class NativeModsExtender
         string modsDir = WaypointModInstaller.GetClientModsRoot(fullRoot);
         string logPath = GetShimLogPath(fullRoot);
 
-        env["NATIVEMODS_HOST_DIR"] = FormatPath(hostDir);
-        env["NATIVEMODS_ADDRESSES_DIR"] = FormatPath(addrDir);
-        env["NATIVEMODS_MODS_DIR"] = FormatPath(modsDir);
-        env["NATIVEMODS_LOG_PATH"] = FormatPath(logPath);
+        string formattedHost = FormatPath(hostDir);
+        string formattedAddr = FormatPath(addrDir);
+        string formattedMods = FormatPath(modsDir);
+        string formattedLog = FormatPath(logPath);
+
+        env["LECE_HOST_DIR"] = formattedHost;
+        env["LECE_ADDRESSES_DIR"] = formattedAddr;
+        env["LECE_MODS_DIR"] = formattedMods;
+        env["LECE_LOG_PATH"] = formattedLog;
+        env["NATIVEMODS_HOST_DIR"] = formattedHost;
+        env["NATIVEMODS_ADDRESSES_DIR"] = formattedAddr;
+        env["NATIVEMODS_MODS_DIR"] = formattedMods;
+        env["NATIVEMODS_LOG_PATH"] = formattedLog;
 
         if (isLinux)
         {

@@ -524,7 +524,7 @@ partial class InstallTab : UserControl
             if (withClient)
             {
                 NativeModsLaunchPlan? plan = null;
-                bool prepared = await _shared.RunExclusiveAsync(L.Text("NativeMods"), async () =>
+                bool prepared = await _shared.RunExclusiveAsync(L.Text("LECE"), async () =>
                 {
                     plan = await NativeModsLaunch.PrepareAsync(Folder, _shared.Settings, isReleaseInstall: true, line =>
                     {
@@ -536,8 +536,8 @@ partial class InstallTab : UserControl
                 {
                     failure = !prepared
                         ? L.Text("Something else is using LocalExile. Try again when it is done.")
-                        : plan?.Error ?? L.Text("NativeMods preflight check failed.");
-                    _shared.Logs.Write($"NativeMods preflight failed: {failure}", Severity.Error);
+                        : plan?.Error ?? L.Text("LECE preflight check failed.");
+                    _shared.Logs.Write($"LECE preflight failed: {failure}", Severity.Error);
                     _working = false;
                     _clock.Stop();
                     _stage = null;

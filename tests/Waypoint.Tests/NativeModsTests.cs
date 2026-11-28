@@ -42,8 +42,8 @@ public class NativeModsTests : IDisposable
         Assert.True(rowOff.HasNativeClient);
         Assert.True(rowOff.RequiresNativeMods);
         Assert.True(rowOff.ShowNativeModsWarning);
-        Assert.Equal(L.Text("Requires NativeMods"), rowOff.NativeModsBadgeText);
-        Assert.Contains(L.Text("Requires NativeMods"), rowOff.Metadata);
+        Assert.Equal(L.Text("Requires LECE"), rowOff.NativeModsBadgeText);
+        Assert.Contains(L.Text("Requires LECE"), rowOff.Metadata);
         Assert.NotNull(rowOff.NativeModsWarningTip);
 
         var rowOn = new InstalledRow(entry, null) { NativeModsDisabled = false };
@@ -52,10 +52,10 @@ public class NativeModsTests : IDisposable
 
         var item = new BrowseItem(ModSource.Official, listing, null, null) { NativeModsDisabled = true };
         Assert.True(item.ShowNativeModsWarning);
-        Assert.Contains(L.Text("Requires NativeMods"), item.Metadata);
+        Assert.Contains(L.Text("Requires LECE"), item.Metadata);
 
         var tags = ModsText.Tags(item, entry);
-        Assert.Contains(L.Text("Requires NativeMods"), tags);
+        Assert.Contains(L.Text("Requires LECE"), tags);
         Assert.Contains(L.Text("Raw access"), tags);
         Assert.Contains(L.Text("Dat patches"), tags);
 
@@ -65,9 +65,20 @@ public class NativeModsTests : IDisposable
     }
 
     [Fact]
+    public void Required_LECE_mods_are_gated_until_LECE_is_installed_and_enabled()
+    {
+        Assert.NotNull(ModBrowser.RequiredExtenderError("Harvest Garden", requiresLece: true, leceInstalled: false, leceEnabled: false));
+        Assert.NotNull(ModBrowser.RequiredExtenderError("Harvest Garden", requiresLece: true, leceInstalled: true, leceEnabled: false));
+        Assert.Null(ModBrowser.RequiredExtenderError("Harvest Garden", requiresLece: true, leceInstalled: true, leceEnabled: true));
+        Assert.Null(ModBrowser.RequiredExtenderError("Optional Mod", requiresLece: false, leceInstalled: false, leceEnabled: false));
+    }
+
+    [Fact]
     public void Launch_environment_builder_handles_Windows_and_Proton_opt_in_and_opt_out()
     {
         var linuxOn = NativeModsExtender.BuildLaunchEnvironment("/opt/LocalExile", optedIn: true, ExtenderInstallMode.ProxyVersionDll, isLinux: true, "dxgi=n");
+        Assert.Equal(@"Z:\opt\LocalExile\Client\nativemods-host", linuxOn["LECE_HOST_DIR"]);
+        Assert.Equal(@"Z:\opt\LocalExile\Client\Mods", linuxOn["LECE_MODS_DIR"]);
         Assert.Equal(@"Z:\opt\LocalExile\Client\nativemods-host", linuxOn["NATIVEMODS_HOST_DIR"]);
         Assert.Equal(@"Z:\opt\LocalExile\Client\nativemods-host\addresses", linuxOn["NATIVEMODS_ADDRESSES_DIR"]);
         Assert.Equal(@"Z:\opt\LocalExile\Client\Mods", linuxOn["NATIVEMODS_MODS_DIR"]);
@@ -75,6 +86,8 @@ public class NativeModsTests : IDisposable
         Assert.Equal("dxgi=n;version=n,b", linuxOn["WINEDLLOVERRIDES"]);
 
         var linuxOff = NativeModsExtender.BuildLaunchEnvironment("/opt/LocalExile", optedIn: false, ExtenderInstallMode.ProxyVersionDll, isLinux: true, "dxgi=n;version=n,b");
+        Assert.Null(linuxOff["LECE_HOST_DIR"]);
+        Assert.Null(linuxOff["LECE_MODS_DIR"]);
         Assert.Null(linuxOff["NATIVEMODS_HOST_DIR"]);
         Assert.Null(linuxOff["NATIVEMODS_MODS_DIR"]);
         Assert.Equal("dxgi=n", linuxOff["WINEDLLOVERRIDES"]);

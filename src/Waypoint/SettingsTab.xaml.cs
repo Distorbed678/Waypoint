@@ -43,6 +43,7 @@ public partial class SettingsTab : UserControl
         L.Current.PropertyChanged += (_, _) => Show();
         L.Current.PropertyChanged += (_, _) => ShowPaths();
         L.Current.PropertyChanged += (_, _) => _ = RefreshNativeModsAsync();
+        NativeModsLaunch.StateChanged += () => Dispatcher.BeginInvoke(() => { Show(); _ = RefreshNativeModsAsync(); });
         ShowPaths();
         Show();
         _ = RefreshNativeModsAsync();
@@ -352,7 +353,7 @@ public partial class SettingsTab : UserControl
         if (_loading || _shared is null || _nativeModsBusy) return;
         if (NativeModsLaunch.CannotMutateNow(_shared) is { } blocked)
         {
-            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("NativeMods (Client Extender)"), blocked);
+            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("LECE (LocalExile Client Extender)"), blocked);
             Show();
             return;
         }
@@ -367,13 +368,13 @@ public partial class SettingsTab : UserControl
             var result = await NativeModsLaunch.ApplyPreferenceAsync(_shared, enabled, mode);
             if (result is not null)
             {
-                if (!result.Succeeded) Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("NativeMods (Client Extender)"), result.Message);
+                if (!result.Succeeded) Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("LECE (LocalExile Client Extender)"), result.Message);
                 ApplyNativeModsHealth(result.Health);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException)
         {
-            Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("NativeMods (Client Extender)"), ex.Message);
+            Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("LECE (LocalExile Client Extender)"), ex.Message);
         }
         finally
         {
@@ -388,7 +389,7 @@ public partial class SettingsTab : UserControl
         if (_shared is null || _nativeModsBusy) return;
         if (NativeModsLaunch.CannotMutateNow(_shared) is { } blocked)
         {
-            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("NativeMods (Client Extender)"), blocked);
+            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("LECE (LocalExile Client Extender)"), blocked);
             return;
         }
         _nativeModsBusy = true;
@@ -398,13 +399,13 @@ public partial class SettingsTab : UserControl
             var result = await NativeModsLaunch.InstallFromGitHubAsync(_shared, text => Dispatcher.BeginInvoke(() => NativeModsStatus.Text = text));
             if (result is not null)
             {
-                Dialog.Tell(Window.GetWindow(this), result.Succeeded ? DialogKind.Info : DialogKind.Warning, L.Text("NativeMods (Client Extender)"), result.Message);
+                Dialog.Tell(Window.GetWindow(this), result.Succeeded ? DialogKind.Info : DialogKind.Warning, L.Text("LECE (LocalExile Client Extender)"), result.Message);
                 ApplyNativeModsHealth(result.Health);
             }
         }
         catch (Exception ex) when (ex is System.Net.Http.HttpRequestException or IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException or System.Text.Json.JsonException or TaskCanceledException)
         {
-            Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("NativeMods (Client Extender)"), ex.Message);
+            Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("LECE (LocalExile Client Extender)"), ex.Message);
         }
         finally
         {
@@ -418,10 +419,10 @@ public partial class SettingsTab : UserControl
         if (_shared is null || _nativeModsBusy) return;
         if (NativeModsLaunch.CannotMutateNow(_shared) is { } blocked)
         {
-            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("NativeMods (Client Extender)"), blocked);
+            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("LECE (LocalExile Client Extender)"), blocked);
             return;
         }
-        var pick = new Microsoft.Win32.OpenFileDialog { Title = L.Text("Choose a NativeMods release archive (.zip)"), Filter = "Zip archives (*.zip)|*.zip" };
+        var pick = new Microsoft.Win32.OpenFileDialog { Title = L.Text("Choose a LECE release archive (.zip)"), Filter = "Zip archives (*.zip)|*.zip" };
         if (pick.ShowDialog(Window.GetWindow(this)) != true) return;
         await RunLocalNativeModsInstallAsync(pick.FileName, isZip: true);
     }
@@ -431,10 +432,10 @@ public partial class SettingsTab : UserControl
         if (_shared is null || _nativeModsBusy) return;
         if (NativeModsLaunch.CannotMutateNow(_shared) is { } blocked)
         {
-            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("NativeMods (Client Extender)"), blocked);
+            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("LECE (LocalExile Client Extender)"), blocked);
             return;
         }
-        var pick = new Microsoft.Win32.OpenFolderDialog { Title = L.Text("Choose a NativeMods dist/win-x64 folder") };
+        var pick = new Microsoft.Win32.OpenFolderDialog { Title = L.Text("Choose a LECE dist/win-x64 folder") };
         if (pick.ShowDialog(Window.GetWindow(this)) != true) return;
         await RunLocalNativeModsInstallAsync(pick.FolderName, isZip: false);
     }
@@ -448,13 +449,13 @@ public partial class SettingsTab : UserControl
             var result = await NativeModsLaunch.InstallFromLocalAsync(_shared, path, isZip, text => Dispatcher.BeginInvoke(() => NativeModsStatus.Text = text));
             if (result is not null)
             {
-                Dialog.Tell(Window.GetWindow(this), result.Succeeded ? DialogKind.Info : DialogKind.Warning, L.Text("NativeMods (Client Extender)"), result.Message);
+                Dialog.Tell(Window.GetWindow(this), result.Succeeded ? DialogKind.Info : DialogKind.Warning, L.Text("LECE (LocalExile Client Extender)"), result.Message);
                 ApplyNativeModsHealth(result.Health);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException)
         {
-            Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("NativeMods (Client Extender)"), ex.Message);
+            Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("LECE (LocalExile Client Extender)"), ex.Message);
         }
         finally
         {
@@ -474,11 +475,11 @@ public partial class SettingsTab : UserControl
         if (_shared is null || _nativeModsBusy) return;
         if (NativeModsLaunch.CannotMutateNow(_shared) is { } blocked)
         {
-            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("NativeMods (Client Extender)"), blocked);
+            Dialog.Tell(Window.GetWindow(this), DialogKind.Info, L.Text("LECE (LocalExile Client Extender)"), blocked);
             return;
         }
         int answer = Dialog.Show(Window.GetWindow(this), DialogKind.Warning,
-            L.Text("Uninstall NativeMods extender?"),
+            L.Text("Uninstall LECE?"),
             L.Text("This removes LocalExile.ClientHost.dll, version.dll, and Client/nativemods-host/, and restores Game.patched.exe if import-patched. Stock Game.exe is never touched."),
             null,
             [L.Text("Uninstall extender only"), L.Text("Uninstall and archive client mods"), L.Text("Cancel")],
@@ -491,13 +492,13 @@ public partial class SettingsTab : UserControl
             var result = await NativeModsLaunch.UninstallAsync(_shared, removeClientMods: answer == 1);
             if (result is not null)
             {
-                Dialog.Tell(Window.GetWindow(this), result.Succeeded ? DialogKind.Info : DialogKind.Warning, L.Text("NativeMods (Client Extender)"), result.Message);
+                Dialog.Tell(Window.GetWindow(this), result.Succeeded ? DialogKind.Info : DialogKind.Warning, L.Text("LECE (LocalExile Client Extender)"), result.Message);
                 ApplyNativeModsHealth(result.Health);
             }
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException)
         {
-            Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("NativeMods (Client Extender)"), ex.Message);
+            Dialog.Tell(Window.GetWindow(this), DialogKind.Warning, L.Text("LECE (LocalExile Client Extender)"), ex.Message);
         }
         finally
         {

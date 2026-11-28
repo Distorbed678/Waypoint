@@ -17,30 +17,32 @@ static class NativeModsChecks
             "CheckoutIgnores excludes /Client/Mods/ so dual-side client mods never dirty a git checkout");
 
         // 2. GitHub release parser & local zip staging / zip-slip rejection
+        check(NativeModsReleases.Repository == "LocalExile/LocalExile-ClientExtender",
+            "LECE GitHub release repository points to LocalExile/LocalExile-ClientExtender");
         const string releaseJson = """
         {
-          "tag_name": "v1.2.0",
-          "html_url": "https://github.com/mrnamwen/LocalExile-NativeMods/releases/tag/v1.2.0",
+          "tag_name": "1.2.2",
+          "html_url": "https://github.com/LocalExile/LocalExile-ClientExtender/releases/tag/1.2.2",
           "body": "Release notes",
           "assets": [
             {
-              "name": "NativeMods-win-x64-v1.2.0.zip",
-              "browser_download_url": "https://github.com/mrnamwen/LocalExile-NativeMods/releases/download/v1.2.0/NativeMods-win-x64-v1.2.0.zip",
+              "name": "LECE-win-x64-v1.2.2.zip",
+              "browser_download_url": "https://github.com/LocalExile/LocalExile-ClientExtender/releases/download/1.2.2/LECE-win-x64-v1.2.2.zip",
               "size": 123456,
               "digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
             },
             {
-              "name": "NativeMods-win-x64-v1.2.0.zip.sha256",
-              "browser_download_url": "https://github.com/mrnamwen/LocalExile-NativeMods/releases/download/v1.2.0/NativeMods-win-x64-v1.2.0.zip.sha256"
+              "name": "LECE-win-x64-v1.2.2.zip.sha256",
+              "browser_download_url": "https://github.com/LocalExile/LocalExile-ClientExtender/releases/download/1.2.2/LECE-win-x64-v1.2.2.zip.sha256"
             }
           ]
         }
         """;
         var parsedRelease = NativeModsReleases.ParseRelease(releaseJson);
-        check(parsedRelease is { Version: "1.2.0", ZipName: "NativeMods-win-x64-v1.2.0.zip" }
+        check(parsedRelease is { Version: "1.2.2", ZipName: "LECE-win-x64-v1.2.2.zip" }
             && parsedRelease.Sha256 == "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
             && parsedRelease.HashUrl is not null,
-            "NativeMods GitHub release JSON parses win-x64 zip, digest, and .sha256 sidecar");
+            "LECE GitHub release JSON parses win-x64 zip, digest, and .sha256 sidecar");
 
         string nmRoot = Path.Combine(fixture, "nativemods-checks");
         Directory.CreateDirectory(nmRoot);
@@ -92,16 +94,22 @@ static class NativeModsChecks
 
         // 3. Launch environment builder (Windows & Linux/Proton, opt-in & opt-out)
         var optOutLinux = NativeModsExtender.BuildLaunchEnvironment("/games/LocalExile", optedIn: false, ExtenderInstallMode.ProxyVersionDll, isLinux: true, "d3d11=n;version=n,b");
-        check(optOutLinux["NATIVEMODS_HOST_DIR"] is null && optOutLinux["NATIVEMODS_MODS_DIR"] is null && optOutLinux["WINEDLLOVERRIDES"] == "d3d11=n",
-            "Opted-out Linux launch clears NATIVEMODS_* and strips only version=n,b from WINEDLLOVERRIDES");
+        check(optOutLinux["LECE_HOST_DIR"] is null && optOutLinux["LECE_MODS_DIR"] is null
+            && optOutLinux["NATIVEMODS_HOST_DIR"] is null && optOutLinux["NATIVEMODS_MODS_DIR"] is null
+            && optOutLinux["WINEDLLOVERRIDES"] == "d3d11=n",
+            "Opted-out Linux launch clears LECE_* and NATIVEMODS_* and strips only version=n,b from WINEDLLOVERRIDES");
 
         var optInLinuxProxy = NativeModsExtender.BuildLaunchEnvironment("/games/LocalExile", optedIn: true, ExtenderInstallMode.ProxyVersionDll, isLinux: true, "d3d11=n");
-        check(optInLinuxProxy["NATIVEMODS_HOST_DIR"] == @"Z:\games\LocalExile\Client\nativemods-host"
+        check(optInLinuxProxy["LECE_HOST_DIR"] == @"Z:\games\LocalExile\Client\nativemods-host"
+            && optInLinuxProxy["LECE_ADDRESSES_DIR"] == @"Z:\games\LocalExile\Client\nativemods-host\addresses"
+            && optInLinuxProxy["LECE_MODS_DIR"] == @"Z:\games\LocalExile\Client\Mods"
+            && optInLinuxProxy["LECE_LOG_PATH"] == @"Z:\games\LocalExile\logs\nativemods-shim.log"
+            && optInLinuxProxy["NATIVEMODS_HOST_DIR"] == @"Z:\games\LocalExile\Client\nativemods-host"
             && optInLinuxProxy["NATIVEMODS_ADDRESSES_DIR"] == @"Z:\games\LocalExile\Client\nativemods-host\addresses"
             && optInLinuxProxy["NATIVEMODS_MODS_DIR"] == @"Z:\games\LocalExile\Client\Mods"
             && optInLinuxProxy["NATIVEMODS_LOG_PATH"] == @"Z:\games\LocalExile\logs\nativemods-shim.log"
             && optInLinuxProxy["WINEDLLOVERRIDES"] == "d3d11=n;version=n,b",
-            "Opted-in Linux proxy launch sets Z:\\ Wine paths and appends version=n,b without clobbering existing WINEDLLOVERRIDES");
+            "Opted-in Linux proxy launch sets Z:\\ Wine paths (LECE_* and NATIVEMODS_*) and appends version=n,b without clobbering existing WINEDLLOVERRIDES");
 
         var optInLinuxProxyDup = NativeModsExtender.BuildLaunchEnvironment("/games/LocalExile", optedIn: true, ExtenderInstallMode.ProxyVersionDll, isLinux: true, "version=n,b");
         check(optInLinuxProxyDup["WINEDLLOVERRIDES"] == "version=n,b",
@@ -248,8 +256,9 @@ static class NativeModsChecks
         File.WriteAllBytes(Path.Combine(stockDataDir, "ClientStrings.datc64"), BuildSingleRowDatc64(csSchema));
 
         var audit = NativeModsClientStore.AuditPackage(pkgDir, checkout);
-        check(audit.Succeeded && audit.HasNativeClient && audit.DatPatches is { Count: 1 },
-            "Valid dual-side mod passes .ui linting, namespace, and .datpatch.json validation"
+        check(NativeModsClientStore.RequiresNativeClient(pkgDir)
+            && audit.Succeeded && audit.HasNativeClient && audit.DatPatches is { Count: 1 },
+            "Valid dual-side mod passes .ui linting, namespace, required check, and .datpatch.json validation"
             + (audit.Succeeded ? "" : $" ({audit.FailureReason}; {string.Join("; ", audit.Validation.Errors.Select(e => $"{e.Code}:{e.Message}"))})"));
 
         // Closed Stats table must be rejected (DAT004)

@@ -34,7 +34,7 @@ public sealed record ModEntry(string Id, string Version, string Kind, string[] D
     public bool HasNativeClient => NativeClient is not null;
     /// <summary>True when <c>Client/Mods/&lt;id&gt;/</c> exists on disk for a dual-side mod.</summary>
     public bool ClientPayloadInstalled { get; init; }
-    public string SearchText => $"{Id} {Name} {Author} {Description} {Version} {Kind} {Status} {Detail}" + (HasNativeClient ? " nativemods client" : "");
+    public string SearchText => $"{Id} {Name} {Author} {Description} {Version} {Kind} {Status} {Detail}" + (HasNativeClient ? " lece nativemods client" : "");
     public string DisplayDetail => L.Describe(Detail);
     public string Summary => $"{Version} · {L.Text(Kind)} · " + (Status == "Disabled" ? L.Text("Disabled") : $"{L.Text(Enabled ? "Enabled" : "Disabled")} · {L.Text(Status)}");
 }
