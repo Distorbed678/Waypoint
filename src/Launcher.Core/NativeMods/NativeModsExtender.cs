@@ -62,10 +62,14 @@ public static class NativeModsExtender
     public static string GetShimLogPath(string root) =>
         Path.Combine(root, "logs", "nativemods-shim.log");
 
-    /// <summary>Fast synchronous check that the LECE shim and managed host directory are present on disk.</summary>
-    public static bool IsInstalledOnDisk(string root) =>
-        File.Exists(WaypointExtenderManager.GetNativeShimPath(root))
-        && Directory.Exists(WaypointExtenderManager.GetManagedHostDir(root));
+    /// <summary>Fast synchronous check that the LECE shim and required managed host runtime files are present on disk.</summary>
+    public static bool IsInstalledOnDisk(string root)
+    {
+        string hostDir = WaypointExtenderManager.GetManagedHostDir(root);
+        return File.Exists(WaypointExtenderManager.GetNativeShimPath(root))
+            && Directory.Exists(hostDir)
+            && NativeModsReleases.RequiredHostFiles.All(f => File.Exists(Path.Combine(hostDir, f)));
+    }
 
     /// <summary>Inspects the LocalExile folder without mutating any files.</summary>
     public static async Task<NativeModsHealth> GetHealthAsync(

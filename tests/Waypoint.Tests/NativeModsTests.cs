@@ -74,6 +74,40 @@ public class NativeModsTests : IDisposable
     }
 
     [Fact]
+    public async Task Partial_extender_install_is_not_treated_as_intact_on_disk()
+    {
+        string client = Path.Combine(_root, "Client");
+        string modsDir = Path.Combine(client, "Mods");
+        string hostDir = Path.Combine(client, "nativemods-host");
+        Directory.CreateDirectory(modsDir);
+        Directory.CreateDirectory(hostDir);
+        File.WriteAllText(Path.Combine(modsDir, WaypointExtenderManager.StateFileName),
+            """{"extenderVersion":"1.2.2","mode":"ProxyVersionDll","installedUtc":"2026-11-28T00:00:00Z","nativeShimSha256":"00","managedHostFileCount":4}""");
+
+        // State record + empty host dir without shim or required host runtime files must not read as installed/intact.
+        var partial = await NativeModsExtender.GetHealthAsync(_root, optedIn: true, isReleaseInstall: false);
+        Assert.True(partial.IsInstalled);
+        Assert.False(NativeModsExtender.IsInstalledOnDisk(_root));
+        Assert.False(NativeModsLaunch.IsExtenderIntact(partial));
+
+        // Shim + empty host dir (missing required host runtime files) is still incomplete.
+        File.WriteAllText(Path.Combine(client, WaypointExtenderManager.NativeShimFileName), "shim");
+        var missingRuntime = await NativeModsExtender.GetHealthAsync(_root, optedIn: true, isReleaseInstall: false);
+        Assert.False(NativeModsExtender.IsInstalledOnDisk(_root));
+        Assert.False(NativeModsLaunch.IsExtenderIntact(missingRuntime));
+
+        // Complete shim + required host files + address library reads as intact on disk.
+        foreach (string required in NativeModsReleases.RequiredHostFiles)
+            File.WriteAllText(Path.Combine(hostDir, required), "runtime");
+        Directory.CreateDirectory(Path.Combine(hostDir, WaypointExtenderManager.AddressLibraryFolderName));
+        File.WriteAllText(Path.Combine(hostDir, WaypointExtenderManager.AddressLibraryFolderName, "3.29.3d.json"),
+            """{"schemaVersion":1,"gameVersion":"3.29.3d","buildLabel":"fixture","executableSha256":"0000000000000000000000000000000000000000000000000000000000000000"}""");
+        var intact = await NativeModsExtender.GetHealthAsync(_root, optedIn: true, isReleaseInstall: false);
+        Assert.True(NativeModsExtender.IsInstalledOnDisk(_root));
+        Assert.True(NativeModsLaunch.IsExtenderIntact(intact));
+    }
+
+    [Fact]
     public void Launch_environment_builder_handles_Windows_and_Proton_opt_in_and_opt_out()
     {
         var linuxOn = NativeModsExtender.BuildLaunchEnvironment("/opt/LocalExile", optedIn: true, ExtenderInstallMode.ProxyVersionDll, isLinux: true, "dxgi=n");

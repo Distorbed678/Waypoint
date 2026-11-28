@@ -277,6 +277,10 @@ static class NativeModsLaunch
         return ran ? outcome : null;
     }
 
+    /// <summary>Whether the extender's shim and managed runtime are intact on disk (a lone state record or empty folder is not).</summary>
+    internal static bool IsExtenderIntact(NativeModsHealth health) =>
+        health.NativeShimPresent && health.RuntimeIntegrityOk;
+
     /// <summary>
     /// Ensures LECE is installed and enabled before installing or enabling a mod that requires it.
     /// Prompts the user via <paramref name="confirm"/> (title, message, primary button, cancel button) to install and/or enable LECE.
@@ -293,8 +297,9 @@ static class NativeModsLaunch
         bool isRelease = Repo.IsInstall;
         var mode = isRelease ? ExtenderInstallMode.ProxyVersionDll : NativeModsExtender.ParseMode(pref.Mode);
         var health = await Task.Run(() => NativeModsExtender.GetHealthAsync(root, pref.Enabled, isRelease, mode));
+        bool installedOnDisk = IsExtenderIntact(health);
 
-        if (health.IsInstalled && pref.Enabled)
+        if (installedOnDisk && pref.Enabled)
             return (true, null);
 
         if (health.ClientIsLink)
@@ -303,7 +308,7 @@ static class NativeModsLaunch
         if (health.ClientBuild is not null && !health.BuildSupported)
             return (false, L.Text("{0} requires LECE (LocalExile Client Extender), which does not support client build {1} (supported: 3.29.3c, 3.29.3d).", modTitle, health.ClientBuild));
 
-        if (!health.IsInstalled)
+        if (!installedOnDisk)
         {
             bool approved = confirm(
                 L.Text("LECE required for {0}", modTitle),
