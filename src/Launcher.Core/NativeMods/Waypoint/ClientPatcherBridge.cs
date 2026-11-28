@@ -117,6 +117,15 @@ public sealed class ClientPatcherBridge : IPePatcherBridge
 
         try
         {
+            // Fast header-only import scan avoids reading ~80 MB Game.patched.exe on every status check or proxy launch.
+            if (!Pe32PlusImage.FileHasImportedDll(patchedExePath, ClientPatcher.DefaultHostDllName))
+            {
+                return Task.FromResult(new PePatchResult(
+                    Succeeded: true,
+                    Message: $"Executable does NOT import {ClientPatcher.DefaultHostDllName}.",
+                    IsPatched: false));
+            }
+
             byte[] bytes = File.ReadAllBytes(patchedExePath);
             var verify = _patcher.VerifyBytes(bytes);
             return Task.FromResult(new PePatchResult(

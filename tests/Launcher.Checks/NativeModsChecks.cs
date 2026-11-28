@@ -154,13 +154,15 @@ static class NativeModsChecks
 
             // Switch to ImportTable (.nmimp) on source checkout -> parks version.dll and patches Game.patched.exe
             var importOn = await NativeModsExtender.SetEnabledAsync(checkout, enabled: true, ExtenderInstallMode.ImportTable, isReleaseInstall: false, syntheticPatcher);
-            check(importOn.Succeeded && importOn.Health.IsHealthy && importOn.Health.PeImportVerified && !File.Exists(Path.Combine(clientDir, "version.dll")),
+            check(importOn.Succeeded && importOn.Health.IsHealthy && importOn.Health.PeImportVerified && !File.Exists(Path.Combine(clientDir, "version.dll"))
+                && Pe32PlusImage.FileHasImportedDll(patchedExe, WaypointExtenderManager.NativeShimFileName),
                 "Enabling ImportTable (.nmimp) on source checkout patches Game.patched.exe and parks version.dll");
 
             // Disable ImportTable -> exact byte restore of Game.patched.exe
             var importOff = await NativeModsExtender.SetEnabledAsync(checkout, enabled: false, ExtenderInstallMode.ImportTable, isReleaseInstall: false, syntheticPatcher);
             string patchedShaRestored = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(patchedExe)));
-            check(importOff.Succeeded && !importOff.Health.PeImportVerified && patchedShaRestored == stockShaBefore,
+            check(importOff.Succeeded && !importOff.Health.PeImportVerified && patchedShaRestored == stockShaBefore
+                && !Pe32PlusImage.FileHasImportedDll(patchedExe, WaypointExtenderManager.NativeShimFileName),
                 "Disabling ImportTable (.nmimp) restores Game.patched.exe byte-for-byte");
 
             // Uninstall removes extender files cleanly while preserving stock Game.exe

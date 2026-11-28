@@ -255,6 +255,135 @@ public sealed class Pe32PlusImage
     public bool HasImportedDll(string dllName) =>
         ReadImportDescriptors().Any(d => string.Equals(d.DllName, dllName, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>
+    /// Fast stream-based check for whether a PE32+ file imports <paramref name="dllName"/> without reading the whole
+    /// executable into memory (Game.patched.exe is ~80 MB). Throws <see cref="InvalidDataException"/> on malformed headers.
+    /// </summary>
+    public static bool FileHasImportedDll(string path, string dllName)
+    {
+        using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        long fileLen = fs.Length;
+        if (fileLen < 0x40)
+            throw new InvalidDataException("File is too small to be a PE32+ executable.");
+
+        Span<byte> dos = stackalloc byte[0x40];
+        fs.ReadExactly(dos);
+        if (BinaryPrimitives.ReadUInt16LittleEndian(dos[..2]) != DosMagic)
+            throw new InvalidDataException("Missing DOS 'MZ' signature.");
+
+        int peOffset = BinaryPrimitives.ReadInt32LittleEndian(dos.Slice(0x3C, 4));
+        if (peOffset < 0x40 || (long)peOffset + 24 + 112 > fileLen)
+            throw new InvalidDataException($"Invalid e_lfanew PE header offset: 0x{peOffset:X}.");
+
+        Span<byte> peAndOpt = stackalloc byte[24 + 112];
+        fs.Position = peOffset;
+        fs.ReadExactly(peAndOpt);
+        if (BinaryPrimitives.ReadUInt32LittleEndian(peAndOpt[..4]) != PeSignature)
+            throw new InvalidDataException("Missing 'PE\\0\\0' signature.");
+
+        ushort machine = BinaryPrimitives.ReadUInt16LittleEndian(peAndOpt.Slice(4, 2));
+        if (machine != MachineAmd64)
+            throw new InvalidDataException($"Unsupported PE machine 0x{machine:X4}; expected AMD64 (0x8664).");
+
+        ushort numberOfSections = BinaryPrimitives.ReadUInt16LittleEndian(peAndOpt.Slice(6, 2));
+        ushort sizeOfOptionalHeader = BinaryPrimitives.ReadUInt16LittleEndian(peAndOpt.Slice(20, 2));
+        if (sizeOfOptionalHeader < 112 || (long)peOffset + 24 + sizeOfOptionalHeader > fileLen)
+            throw new InvalidDataException($"Invalid OptionalHeader size: {sizeOfOptionalHeader}.");
+
+        ushort magic = BinaryPrimitives.ReadUInt16LittleEndian(peAndOpt.Slice(24, 2));
+        if (magic != Pe32PlusMagic)
+            throw new InvalidDataException($"Unsupported PE optional header magic 0x{magic:X4}; expected PE32+ (0x020B).");
+
+        uint numberOfRvaAndSizes = BinaryPrimitives.ReadUInt32LittleEndian(peAndOpt.Slice(24 + 108, 4));
+        if (numberOfRvaAndSizes > 32 || 112 + numberOfRvaAndSizes * 8 > sizeOfOptionalHeader)
+            throw new InvalidDataException($"Invalid NumberOfRvaAndSizes: {numberOfRvaAndSizes}.");
+
+        if (numberOfRvaAndSizes <= DirIndexImport)
+            return false;
+
+        Span<byte> impDirBuf = stackalloc byte[8];
+        fs.Position = (long)peOffset + 24 + 112 + DirIndexImport * 8;
+        fs.ReadExactly(impDirBuf);
+        uint impRva = BinaryPrimitives.ReadUInt32LittleEndian(impDirBuf[..4]);
+        if (impRva == 0)
+            return false;
+
+        long secTablePos = (long)peOffset + 24 + sizeOfOptionalHeader;
+        int secBytesLen = numberOfSections * SectionHeaderSize;
+        if (secTablePos + secBytesLen > fileLen)
+            throw new InvalidDataException("Section table extends beyond end of file.");
+
+        byte[] secBytes = new byte[secBytesLen];
+        fs.Position = secTablePos;
+        fs.ReadExactly(secBytes);
+        var sections = new PeSectionHeader[numberOfSections];
+        for (int i = 0; i < numberOfSections; i++)
+        {
+            int s = i * SectionHeaderSize;
+            uint virtualSize = BinaryPrimitives.ReadUInt32LittleEndian(secBytes.AsSpan(s + 8, 4));
+            uint virtualAddress = BinaryPrimitives.ReadUInt32LittleEndian(secBytes.AsSpan(s + 12, 4));
+            uint sizeOfRawData = BinaryPrimitives.ReadUInt32LittleEndian(secBytes.AsSpan(s + 16, 4));
+            uint pointerToRawData = BinaryPrimitives.ReadUInt32LittleEndian(secBytes.AsSpan(s + 20, 4));
+            uint characteristics = BinaryPrimitives.ReadUInt32LittleEndian(secBytes.AsSpan(s + 36, 4));
+            sections[i] = new PeSectionHeader("", virtualSize, virtualAddress, sizeOfRawData, pointerToRawData, characteristics);
+        }
+
+        bool TryRvaToOffset(uint rva, int length, out long offset)
+        {
+            foreach (var sec in sections)
+            {
+                uint mappedSize = Math.Max(sec.VirtualSize, sec.SizeOfRawData);
+                if (rva >= sec.VirtualAddress && (ulong)rva + (ulong)length <= (ulong)sec.VirtualAddress + mappedSize)
+                {
+                    ulong offsetInSec = rva - sec.VirtualAddress;
+                    if (offsetInSec + (ulong)length <= sec.SizeOfRawData)
+                    {
+                        ulong candidate = sec.PointerToRawData + offsetInSec;
+                        if (candidate + (ulong)length <= (ulong)fileLen)
+                        {
+                            offset = (long)candidate;
+                            return true;
+                        }
+                    }
+                }
+            }
+            offset = 0;
+            return false;
+        }
+
+        if (!TryRvaToOffset(impRva, ImportDescriptorSize, out long impOff))
+            throw new InvalidDataException($"RVA 0x{impRva:X} (len {ImportDescriptorSize}) does not map into any PE section raw data.");
+
+        Span<byte> desc = stackalloc byte[ImportDescriptorSize];
+        Span<byte> nameBuf = stackalloc byte[512];
+        for (int i = 0; i < 4096 && impOff + ImportDescriptorSize <= fileLen; i++, impOff += ImportDescriptorSize)
+        {
+            fs.Position = impOff;
+            fs.ReadExactly(desc);
+            uint originalFirstThunk = BinaryPrimitives.ReadUInt32LittleEndian(desc[..4]);
+            uint timeDateStamp = BinaryPrimitives.ReadUInt32LittleEndian(desc.Slice(4, 4));
+            uint forwarderChain = BinaryPrimitives.ReadUInt32LittleEndian(desc.Slice(8, 4));
+            uint nameRva = BinaryPrimitives.ReadUInt32LittleEndian(desc.Slice(12, 4));
+            uint firstThunk = BinaryPrimitives.ReadUInt32LittleEndian(desc.Slice(16, 4));
+            if (originalFirstThunk == 0 && timeDateStamp == 0 && forwarderChain == 0 && nameRva == 0 && firstThunk == 0)
+                break;
+
+            if (nameRva == 0) continue;
+            if (!TryRvaToOffset(nameRva, 1, out long nameOff))
+                throw new InvalidDataException($"RVA 0x{nameRva:X} (len 1) does not map into any PE section raw data.");
+
+            fs.Position = nameOff;
+            int toRead = (int)Math.Min(nameBuf.Length, fileLen - nameOff);
+            int read = fs.Read(nameBuf[..toRead]);
+            int nul = nameBuf[..read].IndexOf((byte)0);
+            int len = nul >= 0 ? nul : read;
+            if (string.Equals(Encoding.ASCII.GetString(nameBuf[..len]), dllName, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+
+        return false;
+    }
+
     public static uint AlignUp(uint value, uint alignment)
     {
         uint rem = value % alignment;

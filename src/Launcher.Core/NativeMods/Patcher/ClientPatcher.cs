@@ -326,9 +326,9 @@ public sealed class ClientPatcher
                 }
             }
 
-            // Confirm checksum matches.
-            uint expectedChecksum = Pe32PlusImage.ComputePeChecksum(bytes, image.OptionalHeaderOffset + 64);
-            bool checksumOk = image.CheckSum == 0 || image.CheckSum == expectedChecksum;
+            // Confirm checksum matches only when our import is present (avoids scanning ~80 MB on unpatched files).
+            uint expectedChecksum = hasImport ? Pe32PlusImage.ComputePeChecksum(bytes, image.OptionalHeaderOffset + 64) : 0;
+            bool checksumOk = !hasImport || image.CheckSum == 0 || image.CheckSum == expectedChecksum;
 
             bool ok = hasImport && checksumOk;
             string msg = !hasImport

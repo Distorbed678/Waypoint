@@ -132,10 +132,11 @@ public sealed class WaypointExtenderManager
             diagnostics.Add("LocalExile.ClientHost.dll SHA-256 differs from recorded install state.");
         }
 
+        bool isInstalled = state is not null || shimPresent || hostPresent;
         bool peVerified = false;
         string? detectedBuild = state?.DetectedBuild;
 
-        if (patchedPresent && _patcher is not null)
+        if (isInstalled && patchedPresent && _patcher is not null)
         {
             var verify = await _patcher.VerifyAsync(patchedExe, cancellationToken);
             peVerified = verify.Succeeded && verify.IsPatched;
@@ -148,7 +149,6 @@ public sealed class WaypointExtenderManager
             diagnostics.Add("Client/Game.patched.exe not found (run LocalExile's GameServer.Auth patch step first).");
         }
 
-        bool isInstalled = state is not null || shimPresent || hostPresent;
         ExtenderInstallMode? mode = state?.Mode ?? (proxyPresent ? ExtenderInstallMode.ProxyVersionDll : shimPresent ? ExtenderInstallMode.ImportTable : null);
 
         bool healthy;
