@@ -395,6 +395,13 @@ the game client is running, and refuse linked `Client` folders.
   reversibly unpatched to exact original bytes) and strips `LECE_*`, `NATIVEMODS_*`, and `version=n,b` from child launch environments.
 - Installing or enabling a dual-side mod with `nativeClient.required: true` requires LECE to be installed and enabled; Waypoint
   prompts the user to install and/or enable LECE first and blocks installation/enabling if declined or unavailable.
+- When LECE is already installed and enabled, installing/enabling a dual-side mod or running pre-launch preflight checks every
+  enabled (and incoming) mod's `nativeClient.sdkVersionRange` against the installed version in `.extender-state.json`. If a
+  newer SDK version is required, Waypoint queries `LocalExile/LocalExile-ClientExtender` GitHub releases, picks the latest
+  non-prerelease release satisfying all active mods' ranges, verifies SHA-256, deploys the update via `NativeModsExtender`,
+  persists `.extender-state.json`, and rebuilds `.merged-cache/` when stale. Automatic downgrades are never performed; offline
+  failures, missing releases, or conflicting multi-mod ranges surface clear diagnostics (blocking required-mod install/enable
+  and warning at launch preflight).
 - Dual-side mods declaring `nativeClient` in `mod.json` are validated before install (`.ui` linter, closed `Stats`/`ItemClasses`
   rejection, SHA-256 verification, cross-mod conflict check, explicit `rawAccess` opt-in confirmation). Server files install
   through `ModBridge.ps1 InstallMod` into `Mods/Binaries/<id>/`; client payloads deploy atomically into `Client/Mods/<id>/`
