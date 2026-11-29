@@ -1665,7 +1665,12 @@ When a monitored server or the client stops, Waypoint checks the current workspa
 - **Dual-side mods:** Mods whose `mod.json` declares `nativeClient` show a **LECE** / **Requires LECE** badge
   (with a warning icon when the extender is off). Installing or enabling a mod with `nativeClient.required: true` while LECE
   is not installed or disabled prompts the user to install and enable LECE first before allowing the mod to be installed or
-  enabled. Before install, Waypoint lints `.ui` layouts, validates `.datpatch.json`
+  enabled. When LECE is already installed and enabled and an enabled or incoming mod's `nativeClient.sdkVersionRange`
+  requires a newer LECE SDK version than currently installed, Waypoint automatically queries
+  `LocalExile/LocalExile-ClientExtender` releases on GitHub, selects the latest non-prerelease release satisfying all active
+  mods' ranges, verifies its SHA-256, updates LECE in place, and rebuilds `Client/Mods/.merged-cache/` if needed (on both
+  mod install/enable and pre-launch preflight; offline or conflicting-range cases report an actionable warning/error without
+  silently downgrading). Before install, Waypoint lints `.ui` layouts, validates `.datpatch.json`
   tables (rejecting closed 3.29 `Stats`/`ItemClasses` appends), checks cross-mod conflicts, and prompts for explicit
   confirmation whenever `rawAccess` or stock path `replaces` are requested. Server files install into `Mods/Binaries/<id>/`,
   client payloads into `Client/Mods/<id>/` (excluded from git via `.git/info/exclude`, keeping `Client/` self-contained), and `Client/Mods/.merged-cache/` +
